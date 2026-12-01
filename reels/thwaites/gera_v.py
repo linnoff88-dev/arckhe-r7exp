@@ -10,7 +10,7 @@ import json, re, sys, shutil, unicodedata
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-MOTOR = Path.home() / "projetos/r7exp/motor"
+MOTOR = Path.home() / "projetos/arckhe-r7exp/motor"
 W, H = 1080, 1920
 STAGE = 1180                        # altura do palco dos diagramas
 AV = dict(left=690, top=1300, w=354, h=500)

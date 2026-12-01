@@ -2,7 +2,7 @@
 # r7exp "Qual bot você vai usar?": baixa o avatar -> junta e transcreve -> completo 16:9 -> limpo -> reels 9:16.
 # Escreve FIM_R7EXP no fim; qualquer erro escreve "ERRO <passo>" e para (o vigia continua chama a fase 2 nos dois casos).
 set -u
-B=$HOME/projetos/r7exp/bots; R=$HOME/projetos/r7exp
+B=$HOME/projetos/arckhe-r7exp/bots; R=$HOME/projetos/r7exp
 HF="npx --yes hyperframes@0.8.181"
 log(){ echo "$(date +%H:%M:%S) $*"; }
 falha(){ log "ERRO $*"; exit 1; }
