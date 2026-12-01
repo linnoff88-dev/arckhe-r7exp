@@ -3,7 +3,7 @@
 @font-face { font-family:"Inter"; src:url("assets/fonts/Inter-500.woff2") format("woff2"); font-weight:500; }
 @font-face { font-family:"Inter"; src:url("assets/fonts/Inter-700.woff2") format("woff2"); font-weight:700; }
 @font-face { font-family:"Montserrat"; src:url("assets/fonts/Montserrat-Black.ttf") format("truetype"); font-weight:900; }
-:root { --bg:#0c0c10; --am:#FACC15; --tx:#ECECF1; --mu:#a3a3ae; --vd:#4ade80; --red:#ff4d4d; }
+:root { --bg:#0a0a14; --am:#6C67BD; --tx:#ECECF1; --mu:#a3a3ae; --vd:#4ade80; --red:#ff4d4d; }
 * { margin:0; padding:0; box-sizing:border-box; }
 html, body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); }
 #root { width:100%; height:100%; position:relative; font-family:Inter, sans-serif; color:var(--tx); background:var(--bg); }
@@ -71,7 +71,7 @@ html, body { width:1920px; height:1080px; overflow:hidden; background:var(--bg);
 .mtit { position:absolute; left:1000px; top:200px; }
 .mlist { position:absolute; left:1000px; top:280px; width:860px; }
 .mi { display:flex; gap:22px; align-items:center; margin-bottom:30px; opacity:0; font-family:Sora; font-weight:700; font-size:40px; line-height:1.2; }
-.mi b { flex:none; width:62px; height:62px; border-radius:50%; background:var(--vd); color:#0c0c10; display:flex; align-items:center; justify-content:center; font-size:30px; }
+.mi b { flex:none; width:62px; height:62px; border-radius:50%; background:var(--vd); color:#0a0a14; display:flex; align-items:center; justify-content:center; font-size:30px; }
 .mfecho { position:absolute; left:1000px; top:700px; font-family:Sora; font-weight:700; font-size:56px; line-height:1.25; opacity:0; }
 
 /* abertura */
@@ -95,17 +95,17 @@ html, body { width:1920px; height:1080px; overflow:hidden; background:var(--bg);
 
 /* final */
 .cmp { position:absolute; left:40px; right:40px; top:110px; display:flex; gap:20px; }
-.cc { flex:1; background:#16161e; border-radius:14px; overflow:hidden; opacity:0; }
+.cc { flex:1; background:#1a1a2e; border-radius:14px; overflow:hidden; opacity:0; }
 .cc img { width:100%; height:470px; object-fit:cover; display:block; }
 .cc span { display:block; padding:14px 12px; font-family:Sora; font-weight:700; font-size:22px; text-align:center; }
 .frase { position:absolute; left:400px; right:80px; top:700px; text-align:center; font-family:Sora; font-weight:700; font-size:54px; line-height:1.25; opacity:0; }
 .passos { position:absolute; left:420px; top:230px; width:1300px; }
 .ps { display:flex; gap:26px; align-items:center; margin-bottom:26px; opacity:0; font-family:Sora; font-weight:700; font-size:46px; }
-.ps b { flex:none; width:78px; height:78px; border-radius:50%; background:#33333d; color:#0c0c10; display:flex; align-items:center; justify-content:center; font-size:38px; }
+.ps b { flex:none; width:78px; height:78px; border-radius:50%; background:#33333d; color:#0a0a14; display:flex; align-items:center; justify-content:center; font-size:38px; }
 .fim { position:absolute; left:360px; right:520px; top:300px; text-align:center; }
 .fim h2 { font-family:Sora; font-weight:700; font-size:80px; line-height:1.15; color:#fff; }
 .fim .sub { font-size:34px; color:#c9c9d2; margin-top:20px; }
-.pill { display:inline-block; margin-top:36px; font-family:Sora; font-weight:700; font-size:44px; padding:16px 48px; border-radius:999px; background:var(--am); color:#1a1206; opacity:0; }
+.pill { display:inline-block; margin-top:36px; font-family:Sora; font-weight:700; font-size:44px; padding:16px 48px; border-radius:999px; background:var(--am); color:#0a0a14; opacity:0; }
 .printc { position:absolute; right:60px; top:240px; width:420px; border-radius:14px; overflow:hidden; border:3px solid var(--am); background:#111; opacity:0; }
 .printc img { width:100%; display:block; }
 .printc span { display:block; padding:10px; text-align:center; font-family:Sora; font-weight:700; font-size:22px; color:var(--am); }

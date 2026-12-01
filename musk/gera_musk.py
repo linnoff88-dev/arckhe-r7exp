@@ -63,7 +63,7 @@ def mapa_svg(f):
    <text x="1350" y="300" text-anchor="middle" fill="#fff" font-size="40">NINGUÉM CONTROLA</text>
    <text x="1350" y="350" text-anchor="middle" fill="#fff" font-size="40">O RESULTADO</text></g>
   {linhas}
-  <g id="degrau" opacity="0"><path d="M1500,700 L1500,790" stroke="#38bdf8" stroke-width="5" marker-end="url(#ah)"/>
+  <g id="degrau" opacity="0"><path d="M1500,700 L1500,790" stroke="#697B93" stroke-width="5" marker-end="url(#ah)"/>
    <text x="1500" y="680" text-anchor="middle" fill="#fff" font-size="34">SÓ UM DEGRAU: +20% A 30%</text></g>
   <g id="aqui" opacity="0"><text x="470" y="640" text-anchor="middle" fill="#fff" font-size="40">ESTAMOS AQUI · ×1</text>
    <path d="M470,660 C470,720 520,790 578,812" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#ah)"/></g>
@@ -133,7 +133,7 @@ class Cena(G.Cena):
 
     def titulo(self, chip, nome, cor, ini, fim, track=7):
         i = self.id("tc")
-        corpo = (f'<div class="tcam" id="{i}"><span class="chip" style="background:{cor};color:#0c0c10">{chip}</span>'
+        corpo = (f'<div class="tcam" id="{i}"><span class="chip" style="background:{cor};color:#0a0a14">{chip}</span>'
                  f'<div class="tnome" style="color:{cor}">{nome}</div></div>')
         self.clip(ini, fim, corpo, track, cls="full")
         self.a(f'tl.fromTo("#{i}", {{opacity:0, y:-20}}, {{opacity:1, y:0, duration:0.5}}, {ini:.2f});')
@@ -242,9 +242,9 @@ class Cena(G.Cena):
         self.desenha("D", t0 - 0.2)
         self.foco_d(t0 + 0.4)
         tq = F.t("que"); tv = F.t("marcos")
-        self.titulo("CAMINHO 1", "IA DIGITAL", "#38bdf8", t0, tv)
+        self.titulo("CAMINHO 1", "IA DIGITAL", "#697B93", t0, tv)
         F.cur = tq - F.ini
-        self.card(F, "O QUE É", "#38bdf8", "Programas que pensam",
+        self.card(F, "O QUE É", "#697B93", "Programas que pensam",
                   [("agentes", "🤖", "agentes de IA"), ("pesquisam", "🔎", "pesquisam e programam"), ("analisam", "📊", "analisam e atendem")], tq + 0.3, tv - 0.1)
         tqt = F.t("quanto", depois=tv)
         F.cur = tv - F.ini
@@ -257,10 +257,10 @@ class Cena(G.Cena):
         F.cur = tqt - F.ini
         tv2 = F.t("20"); tdg = F.t("degrau")
         i = self.id("bn")
-        corpo = (f'<div class="card bign" id="{i}" style="border-color:#38bdf855"><span class="chip" style="background:#38bdf82e;color:#38bdf8">ESTIMATIVA DO MUSK</span>'
-                 f'<div class="num" style="color:#38bdf8;font-size:96px">+20% a 30%</div><div class="sub">na produçêo da economia</div>'
-                 f'<div class="cbar"><span>HOJE</span><div class="b1" style="background:#9a9aa6"></div></div>'
-                 f'<div class="cbar"><span>COM IA DIGITAL</span><div class="b2" style="background:#38bdf8"></div></div>'
+        corpo = (f'<div class="card bign" id="{i}" style="border-color:#697B9355"><span class="chip" style="background:#697B932e;color:#697B93">ESTIMATIVA DO MUSK</span>'
+                 f'<div class="num" style="color:#697B93;font-size:96px">+20% a 30%</div><div class="sub">na produçêo da economia</div>'
+                 f'<div class="cbar"><span>HOJE</span><div class="b1" style="background:#9a97a8"></div></div>'
+                 f'<div class="cbar"><span>COM IA DIGITAL</span><div class="b2" style="background:#697B93"></div></div>'
                  f'<div class="alerta" id="{i}a">sem cronograma verificável</div></div>')
         self.clip(tqt, tl_ + 0.1, corpo, 4, cls="full")
         self.a(f'tl.fromTo("#{i}", {{opacity:0, y:30}}, {{opacity:1, y:0, duration:0.5}}, {tqt:.2f});')
@@ -273,7 +273,7 @@ class Cena(G.Cena):
         tm = F.t("tras", depois=tl_)
         F.cur = tl_ - F.ini
         self.cadeia(F, [("modelos", "MODELOS MELHORES", "cada vez mais capazes"), ("agentes", "AGENTES", "ligados às ferramentas"),
-                        ("empresas", "EMPRESAS QUE APRENDEM", "→ +20% a 30%")], "digital-agentes.png", tl_ - 0.2, tm - 1.0, cor="#38bdf8", nome="IA DIGITAL")
+                        ("empresas", "EMPRESAS QUE APRENDEM", "→ +20% a 30%")], "digital-agentes.png", tl_ - 0.2, tm - 1.0, cor="#697B93", nome="IA DIGITAL")
         self.a(f'tl.to("#degrau", {{opacity:0, duration:0.3}}, {tl_:.2f});')
         F.cur = tm - F.ini - 1.5
         self.lista_verde(F, "COMO NêO FICAR PARA TRÁS · IA DIGITAL", [("agentes", "aprenda agora a montar agentes para o seu trabalho")],
@@ -367,8 +367,8 @@ class Cena(G.Cena):
     def final(self, F, fim_total):
         t0 = F.ini
         tf = F.t("fazer")
-        cards = [("marcos-2026.png", "#9a9aa6", "HOJE", "corre de sol a sol", None),
-                 ("digital-marcos.png", "#38bdf8", "IA DIGITAL", "ganha tempo", "digital"),
+        cards = [("marcos-2026.png", "#9a97a8", "HOJE", "corre de sol a sol", None),
+                 ("digital-marcos.png", "#697B93", "IA DIGITAL", "ganha tempo", "digital"),
                  ("robos-oficina.png", "#FACC15", "ROBÔS", "perde o posto de melhor", "robos"),
                  ("risco-corrida.png", "#ff4d4d", "O RISCO", "ninguém garante o controle", "controle")]
         inner = self.id("in")
@@ -425,7 +425,7 @@ class Cena(G.Cena):
 
 
 def legenda(cena, palavras, fim_total):
-    KEY = {"robos": "#FACC15", "robo": "#FACC15", "digital": "#38bdf8", "controla": "#ff4d4d", "controle": "#ff4d4d",
+    KEY = {"robos": "#FACC15", "robo": "#FACC15", "digital": "#697B93", "controla": "#ff4d4d", "controle": "#ff4d4d",
            "milhao": "#FACC15", "dirigir": "#FACC15", "dirige": "#FACC15", "corrida": "#ff4d4d", "erro": "#ff4d4d"}
     grupos, g = [], []
     for i, w in enumerate(palavras):

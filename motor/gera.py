@@ -79,7 +79,7 @@ def mapa_svg(f):
   <text class="axis" x="560" y="955" text-anchor="middle">PASSADO</text>
   <text class="axis" x="760" y="955" text-anchor="middle">2026</text><text class="axis" x="920" y="955" text-anchor="middle">2030</text>
   <text class="axis" x="1300" y="955" text-anchor="middle">2040</text><text class="axis" x="1700" y="955" text-anchor="middle">2050</text>
-  <g id="hoje" opacity="0"><path d="M760,680 H1700" stroke="#9a9aa6" stroke-width="3" stroke-dasharray="10 10"/><text x="1700" y="712" text-anchor="end" fill="#9a9aa6" font-size="26">NÍVEL DE HOJE</text></g>
+  <g id="hoje" opacity="0"><path d="M760,680 H1700" stroke="#9a97a8" stroke-width="3" stroke-dasharray="10 10"/><text x="1700" y="712" text-anchor="end" fill="#9a97a8" font-size="26">NÍVEL DE HOJE</text></g>
   <path id="lHist" d="M220,680 L760,680" stroke="#5ad1f0" stroke-width="7" fill="none" filter="url(#glow)"/>
   <text id="tHist" x="250" y="728" fill="#5ad1f0" class="lbl" opacity="0">200 MIL ANOS DE HISTÓRIA</text>
   <g id="marcos" font-size="44"><text id="m1" x="330" y="660" opacity="0">⚔️</text><text id="m2" x="480" y="660" opacity="0">🏛️</text><text id="m3" x="630" y="660" opacity="0">💡</text></g>
@@ -291,7 +291,7 @@ class Cena:
 
     def titulo_caminho(self, k, n, ini, fim, track=7):
         L = self.f["mapa"]["linhas"][k]
-        corpo = (f'<div class="tcam" id="tc{k}"><span class="chip" style="background:{L["cor"]};color:#0c0c10">CAMINHO {n}</span>'
+        corpo = (f'<div class="tcam" id="tc{k}"><span class="chip" style="background:{L["cor"]};color:#0a0a14">CAMINHO {n}</span>'
                  f'<div class="tnome" style="color:{L["cor"]}">{L["nome"]}</div></div>')
         c = self.clip(ini, fim, corpo, track, cls="full")
         self.a(f'tl.fromTo("#tc{k}", {{opacity:0, y:-20}}, {{opacity:1, y:0, duration:0.5}}, {ini:.2f});')

@@ -187,10 +187,10 @@ def bloco_corte(c, F, ini, fim):
  <g id="nivel"><path d="M0,420 H1080" stroke="#7cc4ff" stroke-width="4" stroke-dasharray="14 10"/><text x="24" y="405" class="t3" fill="#7cc4ff">NÍVEL DO MAR</text></g>
  <path d="{rocha}" fill="#3a2f2a" stroke="#6b5a50" stroke-width="3"/>
  <g id="gl"><path d="{gelo}" fill="url(#gelo)"/><path id="plat" d="{plataforma}" fill="#d8ebfa" opacity=".92"/></g>
- <g id="cApo" opacity="0"><rect x="600" y="515" width="360" height="110" rx="12" fill="#ffffff" opacity=".9"/><text x="780" y="560" class="t2" fill="#0c0c10" text-anchor="middle">GELO APOIADO</text><text x="780" y="605" class="t2" fill="#0c0c10" text-anchor="middle">NA ROCHA</text></g>
+ <g id="cApo" opacity="0"><rect x="600" y="515" width="360" height="110" rx="12" fill="#ffffff" opacity=".9"/><text x="780" y="560" class="t2" fill="#0a0a14" text-anchor="middle">GELO APOIADO</text><text x="780" y="605" class="t2" fill="#0a0a14" text-anchor="middle">NA ROCHA</text></g>
  <g id="cPla" opacity="0"><text x="380" y="300" class="t4" fill="#fff" text-anchor="middle">BOIA ↓</text></g>
  <g id="cKm" opacity="0"><path d="M960,430 V1020" stroke="#FACC15" stroke-width="5" marker-end="url(#ahy)" marker-start="url(#ahy)"/>
-   <rect x="610" y="900" width="330" height="96" rx="12" fill="#0c0c10" opacity=".85"/><text x="775" y="940" class="t3" fill="#FACC15" text-anchor="middle">LEITO ATÉ</text><text x="775" y="982" class="t3" fill="#FACC15" text-anchor="middle">≈ 2 KM ABAIXO</text></g>
+   <rect x="610" y="900" width="330" height="96" rx="12" fill="#0a0a14" opacity=".85"/><text x="775" y="940" class="t3" fill="#FACC15" text-anchor="middle">LEITO ATÉ</text><text x="775" y="982" class="t3" fill="#FACC15" text-anchor="middle">≈ 2 KM ABAIXO</text></g>
  <g id="cMa" opacity="0"><path id="seta" d="M30,880 C180,870 320,820 430,790 C520,830 600,870 700,905" stroke="#ff4d4d" stroke-width="10" fill="none" stroke-dasharray="26 18" marker-end="url(#ahr)" filter="url(#glow)"/>
    <text x="60" y="840" class="t2" fill="#ff4d4d">ÁGUA MORNA</text><text x="60" y="1080" class="t3" fill="#ffb3b3">a maré bombeia por baixo</text></g>
  <path id="cDe" d="M425,782 C520,832 640,900 760,948" stroke="#ff4d4d" stroke-width="16" fill="none" opacity="0" filter="url(#glow)"/>
@@ -234,7 +234,7 @@ def bloco_copos(c, F, ini, fim):
  <text class="t1" x="540" y="150" text-anchor="middle">O QUE SOBE O MAR?</text>
  <g id="k1">{copo(60, "cA", False)}<text x="260" y="1090" class="t2" fill="#7cc4ff" text-anchor="middle">GELO QUE BOIA</text></g>
  <g id="k2" opacity="0">{copo(620, "cB", True)}<text x="820" y="1090" class="t2" fill="#FACC15" text-anchor="middle">GELO EM TERRA</text></g>
- <g id="rA" opacity="0"><rect x="70" y="200" width="380" height="80" rx="12" fill="#0c0c10"/><text x="260" y="254" class="t2" fill="#7cc4ff" text-anchor="middle">QUASE NADA</text></g>
+ <g id="rA" opacity="0"><rect x="70" y="200" width="380" height="80" rx="12" fill="#0a0a14"/><text x="260" y="254" class="t2" fill="#7cc4ff" text-anchor="middle">QUASE NADA</text></g>
  <g id="rB" opacity="0"><rect x="630" y="200" width="380" height="80" rx="12" fill="#3b0d0d"/><text x="820" y="254" class="t2" fill="#ff4d4d" text-anchor="middle">↑ ÁGUA NOVA</text></g>
 ''')
     c.palco(ini, fim, corpo)
@@ -286,13 +286,13 @@ def degrau(nome, pxcm, nivel_cm, titulo, sub, extra="", regua=None, frente=""):
         while v <= maxv + 1e-6:
             y = chao - v * mult * pxcm
             if y > 150:
-                ticks += f'<path d="M60,{y:.0f} H90" stroke="#9a9aa6" stroke-width="3"/><text x="100" y="{y + 9:.0f}" class="t4" fill="#d4d4dc">{v:g} {un}</text>'
+                ticks += f'<path d="M60,{y:.0f} H90" stroke="#9a97a8" stroke-width="3"/><text x="100" y="{y + 9:.0f}" class="t4" fill="#d4d4dc">{v:g} {un}</text>'
             v += passo
     return f'''<g id="{nome}" opacity="0">
- <rect x="0" y="0" width="{W}" height="{STAGE}" fill="#0c0c10"/>
+ <rect x="0" y="0" width="{W}" height="{STAGE}" fill="#0a0a14"/>
  <rect x="0" y="{chao}" width="{W}" height="{STAGE - chao}" fill="#3b3226"/>
  {extra}
- <path d="M60,{chao} V160" stroke="#9a9aa6" stroke-width="3"/>{ticks}
+ <path d="M60,{chao} V160" stroke="#9a97a8" stroke-width="3"/>{ticks}
  <rect id="{nome}a" x="0" y="{chao}" width="{W}" height="0" fill="#1b6ea8" opacity=".72"/>
  {frente}
  <text class="t1" x="1040" y="150" text-anchor="end" fill="#7cc4ff" id="{nome}t">{titulo}</text>
@@ -340,14 +340,14 @@ def bloco_curva(c, F, ini, fim):
     X = lambda a: 140 + (a - 1880) / 140 * 860
     Y = lambda v: 960 - v / 25 * 700
     d = "M" + " L".join(f"{X(a):.0f},{Y(v):.0f}" for a, v in pts)
-    grade = "".join(f'<path d="M140,{Y(v):.0f} H1000" stroke="#22222c" stroke-width="2"/><text x="120" y="{Y(v) + 9:.0f}" class="t4" fill="#9a9aa6" text-anchor="end">{v}</text>' for v in (0, 5, 10, 15, 20, 25))
+    grade = "".join(f'<path d="M140,{Y(v):.0f} H1000" stroke="#22222c" stroke-width="2"/><text x="120" y="{Y(v) + 9:.0f}" class="t4" fill="#9a97a8" text-anchor="end">{v}</text>' for v in (0, 5, 10, 15, 20, 25))
     anos = "".join(f'<text x="{X(a):.0f}" y="1010" class="t4" fill="#c9c9d2" text-anchor="middle">{a}</text>' for a in (1880, 1920, 1960, 2000, 2020))
     corpo = svg(f'''
  <text class="t1" x="540" y="150" text-anchor="middle">O MAR JÁ SUBIU</text>
  <text class="t3" x="540" y="200" text-anchor="middle" fill="#c9c9d2">nível médio do mar, em cm (curva ilustrativa · NOAA)</text>
  {grade}{anos}
  <path id="crv" d="{d}" stroke="#7cc4ff" stroke-width="9" fill="none" filter="url(#glow)" stroke-dasharray="1400" stroke-dashoffset="1400"/>
- <g id="kV" opacity="0"><rect x="560" y="300" width="440" height="92" rx="14" fill="#0c0c10" stroke="#7cc4ff" stroke-width="3"/><text x="780" y="360" class="t2" fill="#fff" text-anchor="middle">+21 a 24 cm</text></g>
+ <g id="kV" opacity="0"><rect x="560" y="300" width="440" height="92" rx="14" fill="#0a0a14" stroke="#7cc4ff" stroke-width="3"/><text x="780" y="360" class="t2" fill="#fff" text-anchor="middle">+21 a 24 cm</text></g>
  <g id="kR" opacity="0"><rect x="180" y="430" width="560" height="150" rx="14" fill="#3b0d0d" stroke="#ff4d4d" stroke-width="3"/>
    <text x="460" y="490" class="t3" fill="#fff" text-anchor="middle">século XX: 1,4 mm/ano</text><text x="460" y="550" class="t2" fill="#ff4d4d" text-anchor="middle">2006–2015: 3,6 mm/ano</text></g>
 ''')
@@ -419,7 +419,7 @@ CSS = '''
 @font-face { font-family:"Inter"; src:url("assets/fonts/Inter-500.woff2") format("woff2"); font-weight:500; }
 @font-face { font-family:"Inter"; src:url("assets/fonts/Inter-700.woff2") format("woff2"); font-weight:700; }
 @font-face { font-family:"Montserrat"; src:url("assets/fonts/Montserrat-Black.ttf") format("truetype"); font-weight:900; }
-:root { --bg:#0c0c10; --am:#FACC15; --tx:#ECECF1; --mu:#a3a3ae; --red:#ff4d4d; }
+:root { --bg:#0a0a14; --am:#FACC15; --tx:#ECECF1; --mu:#a3a3ae; --red:#ff4d4d; }
 * { margin:0; padding:0; box-sizing:border-box; }
 html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg); }
 #root { width:100%; height:100%; position:relative; font-family:Inter, sans-serif; color:var(--tx); background:var(--bg); }
@@ -434,7 +434,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg);
 .chip { display:inline-block; font-family:Sora; font-weight:700; font-size:22px; letter-spacing:.14em; padding:8px 16px; border-radius:999px; }
 #marca { position:absolute; left:30px; top:28px; padding:8px 16px; border-radius:10px; background:rgba(12,12,16,.85); font-family:Sora; font-weight:700; font-size:24px; letter-spacing:.14em; color:var(--am); z-index:5; }
 #marca span { color:var(--tx); }
-#fonte { position:absolute; left:36px; right:36px; top:1836px; font-size:19px; line-height:1.35; color:#9a9aa6; }
+#fonte { position:absolute; left:36px; right:36px; top:1836px; font-size:19px; line-height:1.35; color:#9a97a8; }
 .chips { position:absolute; left:0; right:0; top:1000px; display:flex; justify-content:center; gap:24px; }
 .ch { opacity:0; font-family:Sora; font-weight:700; font-size:40px; padding:14px 28px; border-radius:16px; background:rgba(12,12,16,.88); border:3px solid var(--am); color:#fff; }
 .lbl1, .lbl2 { position:absolute; left:50px; opacity:0; font-family:Sora; font-weight:700; font-size:44px; line-height:1.2; padding:16px 24px; border-radius:16px; background:rgba(12,12,16,.88); }
@@ -443,7 +443,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg);
 .painel { position:absolute; left:36px; top:1300px; width:630px; height:500px; padding:28px 30px; border-radius:20px; background:#14141c; border:3px solid #2c2c38; opacity:0; }
 .pgr { font-family:Sora; font-weight:700; font-size:78px; line-height:1.05; margin:18px 0 10px; opacity:0; }
 .prow { font-family:Sora; font-weight:700; font-size:34px; line-height:1.25; margin-top:18px; opacity:0; }
-.prow small { font-size:22px; color:#9a9aa6; font-weight:400; }
+.prow small { font-size:22px; color:#9a97a8; font-weight:400; }
 .painel.red { background:#c81e1e; border-color:#ff6b6b; display:flex; flex-direction:column; justify-content:center; }
 .ptg { font-family:Sora; font-weight:700; font-size:64px; line-height:1.1; color:#fff; }
 .psub { font-size:36px; color:#ffe4e4; margin-top:18px; font-weight:700; }
@@ -455,7 +455,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg);
 .cap { position:absolute; left:20px; right:20px; top:1196px; text-align:center; font-family:Montserrat; font-weight:900; font-size:64px; text-transform:uppercase; opacity:0;
        color:#fff; -webkit-text-stroke:8px #000; paint-order:stroke fill; }
 /* conta */
-.conta { position:absolute; inset:0; padding:90px 60px; background:radial-gradient(ellipse at 50% 30%, #0f2a40 0%, #0c0c10 70%); }
+.conta { position:absolute; inset:0; padding:90px 60px; background:radial-gradient(ellipse at 50% 30%, #0f2a40 0%, #0a0a14 70%); }
 .t1h { font-family:Sora; font-weight:700; font-size:56px; text-align:center; margin-bottom:40px; }
 .eq { font-family:Sora; font-weight:700; font-size:46px; line-height:1.2; margin:22px 0; opacity:0; } .eq b { color:#7cc4ff; }
 .eq.big { font-size:62px; } .eq.big b { color:var(--am); }
@@ -465,7 +465,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg);
 .cnt span { display:block; font-family:Sora; font-weight:700; font-size:150px; line-height:1.05; color:var(--red); }
 .cnt i { font-style:normal; font-size:30px; font-weight:700; }
 /* cta */
-.ctas { position:absolute; inset:0; padding:140px 50px 0; background:radial-gradient(ellipse at 50% 20%, #10283a 0%, #0c0c10 70%); }
+.ctas { position:absolute; inset:0; padding:140px 50px 0; background:radial-gradient(ellipse at 50% 20%, #10283a 0%, #0a0a14 70%); }
 .cbox { padding:30px; border-radius:20px; background:#14141c; border:3px solid #7cc4ff; margin-bottom:34px; opacity:0; }
 .cbox small { display:block; font-family:Sora; font-weight:700; font-size:26px; letter-spacing:.08em; color:#7cc4ff; }
 .cbox b { display:block; font-family:Sora; font-weight:700; font-size:52px; margin-top:10px; color:#fff; }

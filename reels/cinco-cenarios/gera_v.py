@@ -128,8 +128,8 @@ CSS = """
 @font-face { font-family:"Inter"; src:url("assets/fonts/Inter-700.woff2") format("woff2"); font-weight:700; }
 @font-face { font-family:"Montserrat"; src:url("assets/fonts/Montserrat-Black.ttf") format("truetype"); font-weight:900; }
 * { margin:0; padding:0; box-sizing:border-box; }
-html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c10; }
-#root { width:100%; height:100%; position:relative; background:#0c0c10; color:#fff; font-family:Inter, sans-serif; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0a0a14; }
+#root { width:100%; height:100%; position:relative; background:#0a0a14; color:#fff; font-family:Inter, sans-serif; }
 .clip { position:absolute; }
 #hdr { left:0; top:0; width:1080px; height:270px; padding:26px 40px 0; }
 .chip { display:inline-block; font-family:Sora; font-weight:700; font-size:26px; letter-spacing:.14em; padding:7px 16px; border-radius:999px; color:#14110a; }
@@ -149,7 +149,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c10; }
 #legenda { left:0; top:0; width:1080px; height:1920px; }
 .cap { position:absolute; left:30px; right:30px; bottom:665px; text-align:center; font-family:Montserrat; font-weight:900; font-size:66px; line-height:1.05; text-transform:uppercase; opacity:0;
        color:#fff; -webkit-text-stroke:10px #000; paint-order:stroke fill; }
-#capa { left:0; top:0; width:1080px; height:1280px; overflow:hidden; background:#0c0c10; }
+#capa { left:0; top:0; width:1080px; height:1280px; overflow:hidden; background:#0a0a14; }
 .tira { position:absolute; top:0; height:1280px; width:216px; overflow:hidden; }
 .tira img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .tira span { position:absolute; left:0; right:0; bottom:26px; text-align:center; font-family:Sora; font-weight:700; font-size:21px; padding:6px 2px; background:rgba(12,12,16,.85); }
@@ -165,7 +165,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c10; }
 .item i { position:absolute; left:0; top:4px; width:42px; height:42px; border-radius:10px; background:#FACC15; }
 .barra { position:absolute; left:60px; right:60px; height:96px; border-radius:16px; overflow:hidden; background:#26262f; }
 .barra div { position:absolute; left:0; top:0; bottom:0; }
-.fim { background:#0c0c10; opacity:0; }
+.fim { background:#0a0a14; opacity:0; }
 .fim h2 { position:absolute; left:40px; right:40px; text-align:center; font-family:Montserrat; font-weight:900; text-transform:uppercase; line-height:1; }
 .lista { position:absolute; left:120px; right:60px; top:620px; }
 .li { display:flex; align-items:center; gap:24px; margin-bottom:34px; font-family:Sora; font-weight:700; font-size:48px; opacity:0; }
@@ -183,9 +183,9 @@ def mapa_svg():
             'transform="rotate(-90 105 560)" letter-spacing="3">LIBERDADE E SOBREVIVÊNCIA</text>')
     anos = "".join(f'<text x="{x}" y="1000" fill="#c9c9d2" font-size="40" font-family="Sora" font-weight="700" text-anchor="middle">{a}</text>'
                    for x, a in ((420, "PASSADO"), (760, "2026"), (1308, "2040"), (1700, "2050")))
-    hist = ('<path id="hist" d="M160,680 L760,680" stroke="#38bdf8" stroke-width="12" fill="none" stroke-linecap="round" pathLength="1" '
+    hist = ('<path id="hist" d="M160,680 L760,680" stroke="#697B93" stroke-width="12" fill="none" stroke-linecap="round" pathLength="1" '
             'stroke-dasharray="1" stroke-dashoffset="1"/>'
-            '<text id="histt" x="190" y="645" fill="#38bdf8" font-size="40" font-family="Sora" font-weight="700" opacity="0">200 MIL ANOS DE HISTÓRIA</text>')
+            '<text id="histt" x="190" y="645" fill="#697B93" font-size="40" font-family="Sora" font-weight="700" opacity="0">200 MIL ANOS DE HISTÓRIA</text>')
     linhas = "".join(
         f'<g id="g{k}" opacity="1"><path id="l{k}" d="{d}" stroke="{cor}" stroke-width="12" fill="none" stroke-linecap="round" pathLength="1" '
         f'stroke-dasharray="1" stroke-dashoffset="1"/>'
@@ -218,7 +218,7 @@ def main():
         ("ai2027", "acelerar", "O QUE VAI ACONTECER", "#FACC15", 'E ACELERA A <b>PRÓPRIA PESQUISA</b>'),
         ("comecou", None, "JÁ COMEÇOU", "#ff4d4d", 'PODE DEMORAR. <b>MAS JÁ COMEÇOU</b>'),
         ("comecou", "stanford", "JÁ COMEÇOU", "#ff4d4d", 'JOVENS NAS FUNÇÕES EXPOSTAS: <b>−19% NO EMPREGO</b>'),
-        ("mapa", None, "200 MIL ANOS", "#38bdf8", 'A HISTÓRIA FOI UMA <b>LINHA QUASE RETA</b>'),
+        ("mapa", None, "200 MIL ANOS", "#697B93", 'A HISTÓRIA FOI UMA <b>LINHA QUASE RETA</b>'),
         ("mapa", "agora", "A PARTIR DE AGORA", "#FACC15", 'PELA PRIMEIRA VEZ, <b>ELA SE ABRE</b>'),
         ("mapa", "cinco", "A PARTIR DE AGORA", "#FACC15", '<b>5 CAMINHOS</b> ATÉ 2050'),
         ("E", None, "CAMINHO 1 DE 5", LIN["E"][1], '<b>EXTINÇêO TOTAL</b>'),

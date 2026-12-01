@@ -21,7 +21,7 @@ REF = (" A imagem anexada é a REFERÊNCIA do personagem: é o MESMO homem (mesm
 ITENS = {
     "capa": ("Capa de reel viral. Close emocional, de frente, da cabeça e dos ombros de um robô humanoide estilo Optimus, visor "
              "preto liso refletindo luzes frias, olhando direto para o espectador, fundo escuro de galpêo com bokeh. O robô ocupa "
-             "a faixa do MEIO-ALTO da imagem (entre 22% e 50% da altura). A METADE DE BAIXO (50% a 100%) é quase preta #0c0c10, "
+             "a faixa do MEIO-ALTO da imagem (entre 22% e 50% da altura). A METADE DE BAIXO (50% a 100%) é quase preta #0a0a14, "
              "lisa, escurecendo naturalmente, sem texto e sem objetos. Tipografia essencial, no TOPO (entre 4% e 22% da altura), "
              "extra-negrito sem serifa condensado, centralizado, com margem lateral de 8%: em branco enorme 'VAI MUDAR' e logo "
              "abaixo, ainda maior, em amarelo #FACC15, 'TUDO'. Grafia exata, só essas três palavras.", None),

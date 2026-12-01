@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR" data-resolution="landscape">
   <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
@@ -10,7 +11,7 @@
       @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-500.woff2") format("woff2"); font-weight: 500; }
       @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-700.woff2") format("woff2"); font-weight: 700; }
       @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat-Black.ttf") format("truetype"); font-weight: 900; }
-      :root { --bg:#0c0c10; --am:#FACC15; --tx:#ECECF1; --mu:#9a9aa6; --zoo:#e052e6; --red:#ff4d4d; --vd:#4ade80; }
+      :root { --bg:#0a0a14; --am:#6C67BD; --tx:#ECECF1; --mu:#9a97a8; --zoo:#e052e6; --red:#ff4d4d; --vd:#4ade80; }
       * { margin:0; padding:0; box-sizing:border-box; }
       html, body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); }
       #root { width:100%; height:100%; position:relative; font-family:Inter, sans-serif; color:var(--tx); background:var(--bg); }
@@ -42,7 +43,7 @@
       /* cena B */
       .card { position:absolute; background:rgba(22,22,30,.92); border:1px solid #2c2c38; border-radius:18px; }
       .row { display:flex; align-items:center; gap:22px; font-size:40px; font-weight:700; margin-top:30px; opacity:0; }
-      .num { flex:none; width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:Sora; font-size:28px; color:#1a1206; background:var(--am); }
+      .num { flex:none; width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:Sora; font-size:28px; color:#0a0a14; background:var(--am); }
 
       /* cena C/D */
       .foto { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
@@ -76,7 +77,7 @@
       #fim { position:absolute; left:0; right:0; top:330px; text-align:center; opacity:0; }
       #fim h2 { font-family:Sora; font-weight:700; font-size:92px; color:#fff; }
       #fim h2 em { color:var(--am); font-style:normal; }
-      .pill { display:inline-block; margin-top:36px; font-family:Sora; font-weight:700; font-size:40px; padding:16px 44px; border-radius:999px; background:var(--am); color:#1a1206; }
+      .pill { display:inline-block; margin-top:36px; font-family:Sora; font-weight:700; font-size:40px; padding:16px 44px; border-radius:999px; background:var(--am); color:#0a0a14; }
     
 /* === ARCKHÉ Responsive === */
 @media (max-width: 768px) {
@@ -135,14 +136,14 @@
             <text class="axis" x="1700" y="955" text-anchor="middle">2050</text>
 
             <!-- referência HOJE (cena E) -->
-            <g id="hoje" opacity="0"><path d="M760,680 H1700" stroke="#9a9aa6" stroke-width="3" stroke-dasharray="10 10"/><text x="1700" y="712" text-anchor="end" fill="#9a9aa6" font-size="26">NÍVEL DE HOJE</text></g>
+            <g id="hoje" opacity="0"><path d="M760,680 H1700" stroke="#9a97a8" stroke-width="3" stroke-dasharray="10 10"/><text x="1700" y="712" text-anchor="end" fill="#9a97a8" font-size="26">NÍVEL DE HOJE</text></g>
 
             <path id="lHist" d="M220,680 L760,680" stroke="#5ad1f0" stroke-width="7" fill="none" filter="url(#glow)"/>
             <text id="tHist" x="250" y="728" fill="#5ad1f0" class="lbl" opacity="0">200 MIL ANOS DE HISTÓRIA</text>
 
             <g id="gU" class="linha"><path id="lU" d="M760,680 C840,520 900,470 1040,430 S1450,300 1700,170" stroke="#a78bfa" stroke-width="7" stroke-dasharray="4 14" stroke-linecap="round" fill="none" mask="url(#mU)" filter="url(#glow)"/><text class="lbl" x="1700" y="258" text-anchor="end" fill="#a78bfa">UTOPIA VERDADEIRA</text></g>
             <g id="gP" class="linha"><path id="lP" d="M760,680 C900,520 1020,380 1200,350 S1500,340 1700,340" stroke="#4ade80" stroke-width="7" fill="none" filter="url(#glow)"/><text class="lbl" x="1700" y="322" text-anchor="end" fill="#4ade80">PARAÍSO FEITO PELA IA</text></g>
-            <g id="gG" class="linha"><path id="lG" d="M760,680 C840,560 900,520 1040,520 L1700,520" stroke="#facc15" stroke-width="7" fill="none" filter="url(#glow)"/><text class="lbl" x="1700" y="502" text-anchor="end" fill="#facc15">GOVERNO MUNDIAL DA IA</text></g>
+            <g id="gG" class="linha"><path id="lG" d="M760,680 C840,560 900,520 1040,520 L1700,520" stroke="#6c67bd" stroke-width="7" fill="none" filter="url(#glow)"/><text class="lbl" x="1700" y="502" text-anchor="end" fill="#6c67bd">GOVERNO MUNDIAL DA IA</text></g>
             <g id="gZ" class="linha"><path id="lZ" d="M760,680 C830,630 880,615 940,618 S1060,650 1200,655 L1700,655" stroke="#e052e6" stroke-width="7" fill="none" filter="url(#glow)"/><text id="tZ" class="lbl" x="1700" y="637" text-anchor="end" fill="#e052e6">ZOOLÓGICO HUMANO</text></g>
             <g id="gE" class="linha"><path id="lE" d="M760,680 C840,680 900,720 1000,800 S1200,880 1300,885 L1700,885" stroke="#ff4d4d" stroke-width="7" fill="none" filter="url(#glow)"/><text class="lbl" x="1700" y="867" text-anchor="end" fill="#ff4d4d">EXTINÇêO TOTAL</text></g>
 
@@ -170,7 +171,7 @@
               <rect x="372" y="195" width="116" height="52" rx="26" fill="#0b0b0f"/>
               <rect x="408" y="300" width="44" height="30" fill="#b8bac0"/>
             </g>
-            <g id="fios" stroke="#facc15" stroke-width="3" fill="none" opacity="0.9">
+            <g id="fios" stroke="#6c67bd" stroke-width="3" fill="none" opacity="0.9">
               <path class="fio" d="M430,330 L180,640"/><path class="fio" d="M430,330 L310,640"/><path class="fio" d="M430,330 L430,640"/><path class="fio" d="M430,330 L550,640"/><path class="fio" d="M430,330 L680,640"/>
             </g>
             <g id="gente" fill="#ECECF1">
@@ -248,11 +249,11 @@
           <div class="chip" style="position:absolute; left:120px; top:200px; background:rgba(250,204,21,.16); color:var(--am);">O QUE LEVA ATÉ LÁ</div>
           <div class="big" style="left:120px; top:260px; font-size:62px;">Como se chega ao zoológico</div>
           <div class="node" id="f1" style="left:80px;"><div class="n">PASSO 1</div><div class="t">A IA fica melhor que nós</div><div class="s">em quase tudo</div></div>
-          <svg class="seta" id="a1" style="left:470px" viewBox="0 0 60 34"><path d="M0,17 H44 M34,5 L52,17 L34,29" stroke="#FACC15" stroke-width="5" fill="none"/></svg>
+          <svg class="seta" id="a1" style="left:470px" viewBox="0 0 60 34"><path d="M0,17 H44 M34,5 L52,17 L34,29" stroke="#6C67BD" stroke-width="5" fill="none"/></svg>
           <div class="node" id="f2" style="left:540px;"><div class="n">PASSO 2</div><div class="t">Entregamos as decisões</div><div class="s">por conforto</div></div>
-          <svg class="seta" id="a2" style="left:930px" viewBox="0 0 60 34"><path d="M0,17 H44 M34,5 L52,17 L34,29" stroke="#FACC15" stroke-width="5" fill="none"/></svg>
+          <svg class="seta" id="a2" style="left:930px" viewBox="0 0 60 34"><path d="M0,17 H44 M34,5 L52,17 L34,29" stroke="#6C67BD" stroke-width="5" fill="none"/></svg>
           <div class="node" id="f3" style="left:1000px;"><div class="n">PASSO 3</div><div class="t">Ninguém sabe mais fazer sozinho</div></div>
-          <svg class="seta" id="a3" style="left:1390px" viewBox="0 0 60 34"><path d="M0,17 H44 M34,5 L52,17 L34,29" stroke="#FACC15" stroke-width="5" fill="none"/></svg>
+          <svg class="seta" id="a3" style="left:1390px" viewBox="0 0 60 34"><path d="M0,17 H44 M34,5 L52,17 L34,29" stroke="#6C67BD" stroke-width="5" fill="none"/></svg>
           <div class="node" id="f4" style="left:1460px;"><div class="n" style="color:#f0a5f3">RESULTADO</div><div class="t">A jaula fica confortável demais</div><div class="s">para alguém querer sair</div></div>
         </div>
       </div>
@@ -264,7 +265,7 @@
         <div class="q" id="q3" style="left:1752px; top:472px;">?</div>
         <div class="thumb" id="th" style="left:1740px; top:595px;"><img src="assets/ana-2040-zoo.png" alt="Ana no zoológico"/></div>
         <div class="q" id="q4" style="left:1752px; top:837px;">?</div>
-        <svg id="empurra" width="1920" height="1080" style="position:absolute;inset:0;opacity:0"><path id="pEmp" d="M1200,640 C1250,560 1260,460 1250,380" stroke="#FACC15" stroke-width="12" fill="none" stroke-linecap="round" marker-end="url(#ah2)"/><defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#FACC15"/></marker></defs></svg>
+        <svg id="empurra" width="1920" height="1080" style="position:absolute;inset:0;opacity:0"><path id="pEmp" d="M1200,640 C1250,560 1260,460 1250,380" stroke="#6C67BD" stroke-width="12" fill="none" stroke-linecap="round" marker-end="url(#ah2)"/><defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6C67BD"/></marker></defs></svg>
         <div class="full" id="fimBg" style="background:rgba(12,12,16,.86); opacity:0;"></div>
         <div id="fim"><h2>Qual caminho <em>você escolhe?</em></h2><div class="pill">ARCKHÉ AI</div><div style="margin-top:28px; font-size:30px; color:var(--mu);">no vídeo completo: os 5 caminhos e o que fazer</div></div>
       </div>
@@ -297,8 +298,8 @@
         ["E",68.9],["a",69.36],["jaula",69.46],["fica",69.84],["confortável",70.0],["demais",70.78],["para",70.98],["alguém",71.36],["querer",71.58],["sair.",71.82],
         ["Esse",73.42],["é",73.96],["um",74.2],["dos",74.36],["cinco",74.5],["caminhos.",74.72],["No",75.38],["vídeo",75.82],["completo,",76.08],["a",76.84],["Ana",77.1],["atravessa",77.36],["todos,",77.88],
         ["e",79.42],["você",79.96],["vê",80.16],["o",80.46],["que",80.56],["fazer",80.68],["para",80.9],["empurrar",81.18],["a",81.58],["linha",81.68],["para",81.88],["cima.",82.08]];
-      const KEY = { "história":"#5ad1f0","2026,":"#FACC15","2026.":"#FACC15","cinco":"#FACC15","zoológico":"#e052e6","zoológico.":"#e052e6","decide":"#FACC15","destrói.":"#ff4d4d",
-        "vivos":"#4ade80","2040.":"#FACC15","escolha.":"#ff4d4d","decide.":"#FACC15","liberdade.":"#ff4d4d","decisões.":"#FACC15","jaula":"#e052e6","empurrar":"#FACC15","cima.":"#FACC15" };
+      const KEY = { "história":"#5ad1f0","2026,":"#6C67BD","2026.":"#6C67BD","cinco":"#6C67BD","zoológico":"#e052e6","zoológico.":"#e052e6","decide":"#6C67BD","destrói.":"#ff4d4d",
+        "vivos":"#4ade80","2040.":"#6C67BD","escolha.":"#ff4d4d","decide.":"#6C67BD","liberdade.":"#ff4d4d","decisões.":"#6C67BD","jaula":"#e052e6","empurrar":"#6C67BD","cima.":"#6C67BD" };
 
       // legenda: grupos de até 3 palavras; quebra em pontuaçêo ou pausa
       const leg = document.getElementById("legenda");
@@ -315,7 +316,7 @@
         const prox = grupos[k + 1] ? grupos[k + 1][0][1] - 0.05 : 86;
         const fim = Math.min(prox, gr[gr.length - 1][1] + 1.4);
         tl.set(d, { opacity: 1 }, ini); tl.set(d, { opacity: 0 }, fim);
-        [...d.children].forEach((b, j) => { tl.set(b, { color: KEY[gr[j][0]] || "#FACC15" }, gr[j][1]); tl.set(b, { color: "#fff" }, Math.min(fim, gr[j][1] + 0.45)); });
+        [...d.children].forEach((b, j) => { tl.set(b, { color: KEY[gr[j][0]] || "#6C67BD" }, gr[j][1]); tl.set(b, { color: "#fff" }, Math.min(fim, gr[j][1] + 0.45)); });
       });
 
       // linhas: desenho por stroke-dashoffset
@@ -394,7 +395,7 @@
       tl.fromTo("#sFin", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 59.4);
       [["#f1", null, 61.6], ["#f2", "#a1", 64.2], ["#f3", "#a2", 66.8], ["#f4", "#a3", 69.4]].forEach(([n, a, t], i) => {
         if (a) tl.fromTo(a, { opacity: 0.2, x: -10 }, { opacity: 1, x: 0, duration: 0.4 }, t - 0.2);
-        tl.to(n, { opacity: 1, borderColor: i === 3 ? "#e052e6" : "#FACC15", duration: 0.4 }, t);
+        tl.to(n, { opacity: 1, borderColor: i === 3 ? "#e052e6" : "#6C67BD", duration: 0.4 }, t);
         tl.fromTo(n, { y: 16 }, { y: 0, duration: 0.4, ease: "back.out(2)" }, t);
       });
       tl.to("#sFin", { opacity: 0, duration: 0.6 }, 72.8);
@@ -407,7 +408,7 @@
       tl.fromTo("#th", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 73.6);
       ["#q1", "#q2", "#q3", "#q4"].forEach((q, i) => tl.fromTo(q, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 74.4 + i * 0.15));
       tl.to(["#gU", "#gP", "#gG", "#gE"], { opacity: 1, duration: 0.6 }, 77.3);
-      tl.to(["#q1", "#q2", "#q3", "#q4"], { borderColor: "#FACC15", color: "#FACC15", duration: 0.4 }, 77.4);
+      tl.to(["#q1", "#q2", "#q3", "#q4"], { borderColor: "#6C67BD", color: "#6C67BD", duration: 0.4 }, 77.4);
       tl.fromTo("#empurra", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 81.0);
       const pe = document.getElementById("pEmp"); const Le = pe.getTotalLength();
       tl.fromTo(pe, { strokeDasharray: Le, strokeDashoffset: Le }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.out" }, 81.1);

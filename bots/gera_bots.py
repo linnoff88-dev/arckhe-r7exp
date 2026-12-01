@@ -59,7 +59,7 @@ def mapa_svg(f):
  <g transform="translate({GX},{GY}) scale({GS})">
   <g id="ticks" opacity="0">
    <text x="400" y="190" font-size="58" fill="#fff" font-weight="800" class="vv"><tspan fill="{AMAR}">4 AGENTES</tspan> EM 10 SEMANAS</text>
-   <text x="400" y="240" font-size="28" fill="#9a9aa6">cada um aposta numa força diferente</text>
+   <text x="400" y="240" font-size="28" fill="#9a97a8">cada um aposta numa força diferente</text>
   </g>
   <g id="eixos" opacity="0">
    {tiles}
@@ -108,7 +108,7 @@ class Cena(P.Cena):
         for pal, (slug, nome, data, cor, *_) in zip(["grok", "muse", "dots", "duet"], BOTS):
             j = self.id("a")
             corpo += (f'<div class="row27" id="{j}"><img src="assets/logo-{slug}.png" alt="" style="width:64px;height:60px;object-fit:contain;border-radius:12px">'
-                      f'<div><b style="color:{cor}">{nome}</b> <span style="color:#9a9aa6">· {data}</span></div></div>')
+                      f'<div><b style="color:{cor}">{nome}</b> <span style="color:#9a97a8">· {data}</span></div></div>')
             its.append((j, F.t(pal, obrig=False)))
         corpo += "</div></div>"
         self.clip(t_capa, tg + 0.3, corpo, 4)

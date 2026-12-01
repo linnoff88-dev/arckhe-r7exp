@@ -53,7 +53,7 @@ confirmar e nêo impor; a emoçêo vem primeiro, senêo nêo atingimos nunca o r
 - Painel: O QUE É / COMO VOCÊ VIVE / O QUE LEVA ATÉ LÁ, ícones de traço, item entra na palavra falada.
 - Personagem: mesma referência em todas as imagens (Codex com imagem de referência); transiçêo por máscara/varredura.
 - Diagrama de causa: nós que acendem em sequência (A → B → C).
-- Cores: preto `#0c0c10`, amarelo `#FACC15` no destaque, cada opçêo com sua cor de linha do mapa; fonte Sora/Montserrat.
+- Cores: preto `#0a0a14`, amarelo `#FACC15` no destaque, cada opçêo com sua cor de linha do mapa; fonte Sora/Montserrat.
 - Avatar do Nei nos reels 9:16 (D17, 22/10/2026): terço de baixo o tempo todo (ver §3).
 - Avatar do Nei no completo 16:9 (D16, 21/10/2026): ABRE em meia tela no quadro 0 (16:9: metade direita até o fim da capa — `abertura.avatar_meia_ate`
   estende; 9:16: metade de baixo 1080x960) e depois PiP, crescendo para meia tela onde o plano pedir (`meia()` no motor).

@@ -135,7 +135,7 @@ DEFS = '''<defs>
  <marker id="ahr" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff4d4d"/></marker>
  <marker id="ahy" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FACC15"/></marker>
  <linearGradient id="gb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#5a5a68"/></linearGradient>
- <linearGradient id="gy" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#a16207"/><stop offset="1" stop-color="#FACC15"/></linearGradient>
+ <linearGradient id="gy" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#AA85B1"/><stop offset="1" stop-color="#FACC15"/></linearGradient>
 </defs>'''
 
 
@@ -176,7 +176,7 @@ def bloco_cerebro(c, F, ini, fim):
  <path id="cvP" d="M{pts_plana}" stroke="#7cc4ff" stroke-width="8" fill="none" stroke-dasharray="1100" stroke-dashoffset="1100"/>
  <text id="cvPt" x="1000" y="880" class="t3" fill="#7cc4ff" text-anchor="end" opacity="0">🧠 só cérebro</text>
  <path id="cvE" d="M{pts_exp}" stroke="#FACC15" stroke-width="12" fill="none" filter="url(#glow)" stroke-dasharray="1500" stroke-dashoffset="1500"/>
- <g id="cvEt" opacity="0"><rect x="520" y="250" width="470" height="120" rx="16" fill="#0c0c10" stroke="#FACC15" stroke-width="4"/>
+ <g id="cvEt" opacity="0"><rect x="520" y="250" width="470" height="120" rx="16" fill="#0a0a14" stroke="#FACC15" stroke-width="4"/>
    <text x="755" y="305" class="t2" fill="#FACC15" text-anchor="middle">🤖 COM CORPO</text><text x="755" y="350" class="t3" fill="#fff" text-anchor="middle">o valor explode</text></g>
  <g id="cvH0" opacity="0"><rect x="190" y="975" width="220" height="80" rx="40" fill="#1f1a08" stroke="#FACC15" stroke-width="4"/><text x="300" y="1030" class="t2" fill="#FACC15" text-anchor="middle">✋ pega</text></g>
  <g id="cvH1" opacity="0"><rect x="430" y="975" width="230" height="80" rx="40" fill="#1f1a08" stroke="#FACC15" stroke-width="4"/><text x="545" y="1030" class="t2" fill="#FACC15" text-anchor="middle">🔧 monta</text></g>
@@ -212,7 +212,7 @@ def bloco_conta(c, F, ini, fim):
  <rect id="ba2x" x="{L + wA:.0f}" y="630" width="{wB - wA:.0f}" height="120" rx="0" fill="#FACC15" opacity="0"/>
  <g id="ra3" opacity="0"><text x="540" y="900" text-anchor="middle" fill="#FACC15" style="font-size:110px;font-weight:800">+30%</text>
    <text x="540" y="970" text-anchor="middle" class="t2" fill="#fff">≈ US$ 30 trilhões a mais</text></g>
- <text x="540" y="1120" text-anchor="middle" class="t4" fill="#9a9aa6">PIB mundial: FMI, 2025 (aprox.) · +30%: palpite do Musk</text>
+ <text x="540" y="1120" text-anchor="middle" class="t4" fill="#9a97a8">PIB mundial: FMI, 2025 (aprox.) · +30%: palpite do Musk</text>
 ''')
     pA = c.palco(ini, tRo + 0.2, gA)
     c.mostra("#ra1", tCo)
@@ -240,7 +240,7 @@ def bloco_conta(c, F, ini, fim):
  <g id="l2"><text x="630" y="1050" class="t2" fill="#7cc4ff" text-anchor="middle">IA CHAT</text><text x="630" y="{y(0.12) - 24:.0f}" class="t2" fill="#7cc4ff" text-anchor="middle">1,3×</text></g>
  <g id="l3" opacity="0"><text x="905" y="1050" class="t2" fill="#FACC15" text-anchor="middle">ROBÔS +</text><text x="905" y="1098" class="t2" fill="#FACC15" text-anchor="middle">ESPAÇO</text></g>
  <g id="l3v" opacity="0"><rect x="700" y="{y(6) - 100:.0f}" width="370" height="76" rx="14" fill="#FACC15"/><text x="885" y="{y(6) - 44:.0f}" text-anchor="middle" fill="#1a1206" style="font-size:52px;font-weight:800">1 MILHêO×</text></g>
- <g id="crb" opacity="0" transform="rotate(-12 470 560)"><rect x="240" y="500" width="460" height="110" rx="12" fill="#0c0c10cc" stroke="#ff4d4d" stroke-width="8"/>
+ <g id="crb" opacity="0" transform="rotate(-12 470 560)"><rect x="240" y="500" width="460" height="110" rx="12" fill="#0a0a14cc" stroke="#ff4d4d" stroke-width="8"/>
    <text x="470" y="577" class="t2" fill="#ff4d4d" text-anchor="middle" style="font-size:50px">PALPITE DELE</text></g>
 ''')
     c.palco(tRo - 0.1, fim, corpo)
@@ -396,7 +396,7 @@ CSS = '''
 @font-face { font-family:"Inter"; src:url("assets/fonts/Inter-500.woff2") format("woff2"); font-weight:500; }
 @font-face { font-family:"Inter"; src:url("assets/fonts/Inter-700.woff2") format("woff2"); font-weight:700; }
 @font-face { font-family:"Montserrat"; src:url("assets/fonts/Montserrat-Black.ttf") format("truetype"); font-weight:900; }
-:root { --bg:#0c0c10; --am:#FACC15; --tx:#ECECF1; --mu:#a3a3ae; --red:#ff4d4d; }
+:root { --bg:#0a0a14; --am:#FACC15; --tx:#ECECF1; --mu:#a3a3ae; --red:#ff4d4d; }
 * { margin:0; padding:0; box-sizing:border-box; }
 html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg); }
 #root { width:100%; height:100%; position:relative; font-family:Inter, sans-serif; color:var(--tx); background:var(--bg); }
@@ -411,7 +411,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg);
 .chip { display:inline-block; font-family:Sora; font-weight:700; font-size:22px; letter-spacing:.14em; padding:8px 16px; border-radius:999px; }
 #marca { position:absolute; left:30px; top:28px; padding:8px 16px; border-radius:10px; background:rgba(12,12,16,.85); font-family:Sora; font-weight:700; font-size:24px; letter-spacing:.14em; color:var(--am); z-index:5; }
 #marca span { color:var(--tx); }
-#fonte { position:absolute; left:36px; right:36px; top:1836px; font-size:19px; line-height:1.35; color:#9a9aa6; }
+#fonte { position:absolute; left:36px; right:36px; top:1836px; font-size:19px; line-height:1.35; color:#9a97a8; }
 .selo { position:absolute; left:50%; top:880px; transform:translateX(-50%); white-space:nowrap; opacity:0; font-family:Sora; font-weight:700; font-size:30px; letter-spacing:.06em; padding:10px 22px; border-radius:10px; background:#c81e1e; color:#fff; }
 .lbl1 { position:absolute; left:50px; top:120px; opacity:0; font-family:Sora; font-weight:700; font-size:46px; line-height:1.2; padding:18px 26px; border-radius:16px; background:rgba(12,12,16,.88); }
 .painel { position:absolute; left:36px; top:1300px; width:630px; height:500px; padding:28px 30px; border-radius:20px; background:#14141c; border:3px solid #2c2c38; opacity:0; }
@@ -428,8 +428,8 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg);
        color:#fff; -webkit-text-stroke:8px #000; paint-order:stroke fill; }
 .t1h { font-family:Sora; font-weight:700; font-size:56px; text-align:center; margin-bottom:40px; }
 /* dinheiro */
-.din { position:absolute; inset:0; padding:110px 60px; background:radial-gradient(ellipse at 50% 30%, #2a230a 0%, #0c0c10 70%); text-align:center; }
-.coin { width:330px; height:330px; margin:0 auto; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fde68a, #a16207); border:10px solid #ca8a04;
+.din { position:absolute; inset:0; padding:110px 60px; background:radial-gradient(ellipse at 50% 30%, #2a230a 0%, #0a0a14 70%); text-align:center; }
+.coin { width:330px; height:330px; margin:0 auto; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fde68a, #AA85B1); border:10px solid #ca8a04;
         display:flex; flex-direction:column; justify-content:center; font-family:Sora; font-weight:700; font-size:64px; color:#422006; line-height:1.05; opacity:0; }
 .coin span:nth-child(2) { font-size:52px; } .coin span:nth-child(3) { font-size:58px; }
 .seta { font-size:90px; margin:20px 0; color:#fff; opacity:0; }
@@ -445,7 +445,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg);
 .ktag { position:absolute; left:0; right:0; bottom:0; padding:12px 16px; font-family:Sora; font-weight:700; font-size:36px; line-height:1.1; color:#fff; text-align:center; }
 .ktag small { font-size:24px; font-weight:400; }
 /* plano */
-.plano { position:absolute; inset:0; padding:150px 50px; background:radial-gradient(ellipse at 50% 25%, #10283a 0%, #0c0c10 70%); }
+.plano { position:absolute; inset:0; padding:150px 50px; background:radial-gradient(ellipse at 50% 25%, #10283a 0%, #0a0a14 70%); }
 .pas { display:flex; gap:30px; align-items:center; padding:40px 34px; border-radius:22px; background:#14141c; border:3px solid #FACC1555; margin-bottom:36px; opacity:0; }
 .ck { flex:none; width:96px; height:96px; border-radius:18px; background:var(--am); color:#1a1206; font-size:70px; font-weight:700; display:flex; align-items:center; justify-content:center; opacity:0; }
 .pas b { display:block; font-family:Sora; font-weight:700; font-size:52px; color:#fff; }
@@ -453,14 +453,14 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg);
 .hum { display:flex; justify-content:center; gap:18px; margin-top:44px; }
 .hum span { opacity:0; font-family:Sora; font-weight:700; font-size:34px; padding:14px 22px; border-radius:999px; background:#1f1a08; border:3px solid var(--am); }
 /* cta */
-.ctas { position:absolute; inset:0; padding:130px 50px 0; background:radial-gradient(ellipse at 50% 20%, #2a230a 0%, #0c0c10 70%); text-align:center; }
+.ctas { position:absolute; inset:0; padding:130px 50px 0; background:radial-gradient(ellipse at 50% 20%, #2a230a 0%, #0a0a14 70%); text-align:center; }
 .esc { display:flex; align-items:center; gap:22px; }
 .op { flex:1; padding:40px 10px; border-radius:24px; opacity:0; }
 .op em { display:block; font-style:normal; font-size:120px; }
 .op b { display:block; font-family:Sora; font-weight:700; font-size:44px; margin-top:12px; }
 .opY { background:var(--am); color:#1a1206; } .opG { background:#26262f; color:#c9c9d2; border:3px solid #55555f; }
-.ou { font-family:Sora; font-weight:700; font-size:40px; color:#9a9aa6; }
-.bal { display:inline-block; margin-top:60px; padding:26px 36px; border-radius:28px 28px 28px 6px; background:#fff; color:#0c0c10; font-family:Sora; font-weight:700; font-size:46px; opacity:0; }
+.ou { font-family:Sora; font-weight:700; font-size:40px; color:#9a97a8; }
+.bal { display:inline-block; margin-top:60px; padding:26px 36px; border-radius:28px 28px 28px 6px; background:#fff; color:#0a0a14; font-family:Sora; font-weight:700; font-size:46px; opacity:0; }
 .club { display:inline-block; margin-top:60px; padding:22px 40px; border-radius:999px; background:var(--am); color:#1a1206; opacity:0; }
 .club b { font-family:Sora; font-weight:700; font-size:56px; } .club i { font-style:normal; font-size:28px; font-weight:700; margin-left:16px; }
 '''

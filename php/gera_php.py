@@ -22,7 +22,7 @@ GX, GY, GS = G.GX, G.GY, G.GS
 VERS = [("5.4", "a 7.4", None), ("8.0", "", None), ("8.1", "", None),
         ("8.2", "", "8.2.35"), ("8.3", "", "8.3.36"), ("8.4", "", "8.4.27"), ("8.5", "", "8.5.12")]
 TX0, TSTEP, TW, TY, TH = 390, 200, 184, 390, 400
-VERDE, VERM, AMAR, AZUL, ROXO = "#4ade80", "#ff4d4d", "#FACC15", "#38bdf8", "#a78bfa"
+VERDE, VERM, AMAR, AZUL, ROXO = "#4ade80", "#ff4d4d", "#FACC15", "#697B93", "#a78bfa"
 
 
 def gy(y): return GY + y * GS
@@ -66,7 +66,7 @@ def mapa_svg(f):
   <g id="ticks" opacity="0">
    <text x="420" y="180" font-size="56" fill="#fff" font-weight="800" class="vv"><tspan fill="{AMAR}">7 EM CADA 10</tspan> SITES RODAM PHP</text>
    {sites}
-   <text x="420" y="345" font-size="26" fill="#9a9aa6">estimativas da imprensa: 70% a 80% dos sites do mundo · inclusive WordPress</text>
+   <text x="420" y="345" font-size="26" fill="#9a97a8">estimativas da imprensa: 70% a 80% dos sites do mundo · inclusive WordPress</text>
   </g>
   <g id="eixos" opacity="0">
    {tiles}
@@ -85,7 +85,7 @@ CSS_EXTRA = M.CSS_EXTRA + """
 .pain .mono { font-family:'JetBrains Mono',monospace; font-size:28px; color:#c9c9d2; margin-top:16px; padding:12px 18px; background:#15151c; border:2px solid #33333d; border-radius:10px; }
 .pain .row27 { margin-top:22px; }
 .res { display:flex; align-items:center; gap:22px; margin-top:26px; font-family:Sora; font-weight:700; font-size:36px; opacity:0; }
-.res b { font-size:30px; padding:10px 18px; border-radius:10px; color:#0c0c10; flex:none; }
+.res b { font-size:30px; padding:10px 18px; border-radius:10px; color:#0a0a14; flex:none; }
 .res span { color:#e5e5ea; }
 """
 
@@ -301,7 +301,7 @@ class Cena(M.Cena):
     def final(self, F, fim_total):
         t0 = F.ini
         tp = F.t("parar")
-        cards = [("lucia-2026.png", "#9a9aa6", "HOJE", "site esquecido", None),
+        cards = [("lucia-2026.png", "#9a97a8", "HOJE", "site esquecido", None),
                  ("plataforma-lucia.png", AZUL, "PLATAFORMA", "confere com o suporte", "plataforma"),
                  ("wordpress-lucia.png", AMAR, "HOSPEDAGEM", "testa e pede a versêo nova", "hospedagem"),
                  ("servidor-tecnico.png", ROXO, "SERVIDOR", "atualiza agora", "servidor")]

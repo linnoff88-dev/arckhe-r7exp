@@ -33,14 +33,14 @@ TX0, TSTEP, TW, TY, TH = 400, 345, 315, 300, 520
 CSS_GRAF = """
 .graf { position:absolute; left:400px; right:70px; top:120px; bottom:60px; }
 .graf .gt { font-family:Sora; font-weight:700; font-size:52px; color:#fff; line-height:1.1; margin-top:16px; }
-.graf .gs { font-size:28px; color:#9a9aa6; margin-top:10px; }
+.graf .gs { font-size:28px; color:#9a97a8; margin-top:10px; }
 .gl { display:flex; align-items:center; gap:24px; margin-top:46px; opacity:0; }
 .gl .gn { width:300px; font-family:Sora; font-weight:700; font-size:32px; line-height:1.15; color:#e5e7eb; }
-.gl .gn small { display:block; font-family:Inter, sans-serif; font-weight:600; font-size:22px; color:#9a9aa6; }
+.gl .gn small { display:block; font-family:Inter, sans-serif; font-weight:600; font-size:22px; color:#9a97a8; }
 .gl .gtr { flex:1; height:96px; background:#1c1c24; border-radius:14px; overflow:hidden; }
 .gl .gb { height:100%; border-radius:14px; transform:scaleX(0); transform-origin:0 50%; }
 .gl .gv { width:230px; font-family:Sora; font-weight:800; font-size:76px; text-align:right; opacity:0; }
-.gfonte { margin-top:48px; font-size:26px; color:#9a9aa6; }
+.gfonte { margin-top:48px; font-size:26px; color:#9a97a8; }
 .pics { font-size:120px; }
 """
 
@@ -75,7 +75,7 @@ def mapa_svg(f):
  <g transform="translate({GX},{GY}) scale({GS})">
   <g id="ticks" opacity="0">
    <text x="400" y="190" font-size="58" fill="#fff" font-weight="800" class="vv"><tspan fill="{AMAR}">4 PEÇAS</tspan> DESSA HISTÓRIA</text>
-   <text x="400" y="240" font-size="28" fill="#9a9aa6">dos bancos até a sua empresa</text>
+   <text x="400" y="240" font-size="28" fill="#9a97a8">dos bancos até a sua empresa</text>
   </g>
   <g id="eixos" opacity="0">
    {tiles}

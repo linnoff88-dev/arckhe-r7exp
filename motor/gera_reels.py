@@ -35,8 +35,8 @@ CSS = """
 @font-face { font-family:"Inter"; src:url("assets/fonts/Inter-700.woff2") format("woff2"); font-weight:700; }
 @font-face { font-family:"Montserrat"; src:url("assets/fonts/Montserrat-Black.ttf") format("truetype"); font-weight:900; }
 * { margin:0; padding:0; box-sizing:border-box; }
-html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c10; }
-#root { width:100%; height:100%; position:relative; background:#0c0c10; color:#fff; font-family:Inter, sans-serif; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0a0a14; }
+#root { width:100%; height:100%; position:relative; background:#0a0a14; color:#fff; font-family:Inter, sans-serif; }
 .clip { position:absolute; }
 .full { inset:0; }
 #hdr { left:0; top:0; width:1080px; height:170px; padding:22px 40px 0; }
@@ -56,17 +56,17 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c10; }
 .cap { position:absolute; left:30px; right:30px; bottom:660px; text-align:center; font-family:Montserrat; font-weight:900; font-size:68px; line-height:1.05; text-transform:uppercase; opacity:0;
        color:#fff; -webkit-text-stroke:10px #000; paint-order:stroke fill; }
 .cap b { font-weight:900; }
-#capa { left:0; top:0; width:1080px; height:1280px; overflow:hidden; background:#0c0c10; }
+#capa { left:0; top:0; width:1080px; height:1280px; overflow:hidden; background:#0a0a14; }
 #capa img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 #capa .grad { position:absolute; inset:0; background:linear-gradient(180deg, rgba(12,12,16,.92) 0%, rgba(12,12,16,.55) 30%, rgba(12,12,16,0) 52%, rgba(12,12,16,0) 80%, rgba(12,12,16,.6) 100%); }
 #capa .chip { position:absolute; left:40px; top:40px; }
 #capa .tit { position:absolute; left:40px; right:40px; top:110px; font-family:Montserrat; font-weight:900; text-transform:uppercase; line-height:.98;
              color:#fff; -webkit-text-stroke:6px #000; paint-order:stroke fill; }
 #capa .tit b { color:#FACC15; }
-.fim { background:#0c0c10; opacity:0; }
+.fim { background:#0a0a14; opacity:0; }
 .fim h2 { position:absolute; left:40px; right:40px; text-align:center; font-family:Montserrat; font-weight:900; text-transform:uppercase; line-height:1; }
 .grade { position:absolute; left:40px; right:40px; top:480px; display:grid; grid-template-columns:1fr 1fr; gap:22px; }
-.cel { border-radius:16px; overflow:hidden; background:#16161e; opacity:0; }
+.cel { border-radius:16px; overflow:hidden; background:#1a1a2e; opacity:0; }
 .cel img { width:100%; height:300px; object-fit:cover; display:block; }
 .cel span { display:block; padding:12px 10px; font-family:Sora; font-weight:700; font-size:28px; text-align:center; }
 .lista { position:absolute; left:90px; right:90px; top:520px; }

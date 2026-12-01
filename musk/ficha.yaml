@@ -9,7 +9,7 @@ personagem: "Marcos, 40 anos, dono de oficina mecânica (marcos-2026.png)"
 
 mapa:
   linhas:
-    D: {nome: "IA DIGITAL", cor: "#38bdf8", d: "M600,820 C760,820 860,814 1000,812 L1700,809", y: 790}
+    D: {nome: "IA DIGITAL", cor: "#697B93", d: "M600,820 C760,820 860,814 1000,812 L1700,809", y: 790}
     F: {nome: "ROBÔS + ESPAÇO", cor: "#FACC15", d: "M600,820 C900,816 1080,720 1260,520 S1560,250 1700,220", y: 190, pontilhada: true}
 
 aberturas:
