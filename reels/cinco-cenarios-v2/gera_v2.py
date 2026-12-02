@@ -59,7 +59,7 @@ def corta():
     pal = []
     for x in w:
         wd = CORRIGE.get(x["word"].strip(), x["word"].strip())
-        if pal and wd and not wd[:1].isalnum():          # whisper separa "ex -funcionário", "ARCKHÉ .club", "19 %"
+        if pal and wd and not wd[:1].isalnum():          # whisper separa "ex -funcionário", "ARCKHÉ AI", "19 %"
             pal[-1]["word"] += wd
             continue
         pal.append({"word": wd, "t": round(x["start"], 2), "sec": None})

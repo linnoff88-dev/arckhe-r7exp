@@ -582,7 +582,7 @@ def main():
     for s in seg["segmentos"]:
         for x in falas[s["fala"]].w:
             wd = CORRIGE.get(x["word"].strip(), x["word"].strip())
-            if pal and wd[:1] in "-." and len(wd) > 1:          # whisper separa "ex -funcionário", "ARCKHÉ .club"
+            if pal and wd[:1] in "-." and len(wd) > 1:          # whisper separa "ex -funcionário", "ARCKHÉ AI"
                 pal[-1]["word"] += wd; continue
             pal.append({"word": wd, "t": round(s["ini"] + x["start"], 2)})
     leg = "" if limpo else legenda(cena, pal, total)
