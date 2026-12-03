@@ -24,7 +24,7 @@ TROCAS = [
     ("cinquenta e oito metros", "58 m"), ("mil oitocentos e oitenta", "1880"), ("dois mil e quatro", "2004"),
     ("dois mil e seis", "2006"), ("dois mil e cem", "2100"), ("dois quilômetros", "2 km"), ("um milímetro", "1 mm"),
     ("três centímetros", "3 cm"), ("vinte centímetros", "20 cm"), ("três metros", "3 m"), ("um metro", "1 metro"),
-    ("vinte andares", "20 andares"), ("ARCKHÉ ponto club", "ARCKHÉ AI"), ("ARCKHÉ club", "ARCKHÉ AI"),
+    ("vinte andares", "20 andares"), ("ARCKHÉ ponto club", "ARCKHÉ AI"), ("ARCKHÉ AI", "ARCKHÉ AI"),
     ("360 quilômetros cúbicos", "360 km³"), ("65 centímetros", "65 cm"), ("58 metros", "58 m"), ("3 centímetros", "3 cm"),
     ("20 centímetros", "20 cm"), ("3 metros", "3 m"),
 ]

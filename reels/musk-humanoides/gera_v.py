@@ -20,7 +20,7 @@ FONTE = "Elon Musk a Walter Isaacson (série The Builders, out/2026) · números
 
 TROCAS = [
     ("trinta por cento", "30%"), ("30 por cento", "30%"), ("um milhêo de vezes", "1 milhêo de vezes"),
-    ("ARCKHÉ ponto club", "ARCKHÉ AI"), ("ARCKHÉ club", "ARCKHÉ AI"), ("ARCKHÉ AI", "ARCKHÉ AI"),
+    ("ARCKHÉ ponto club", "ARCKHÉ AI"), ("ARCKHÉ AI", "ARCKHÉ AI"), ("ARCKHÉ AI", "ARCKHÉ AI"),
 ]
 COR = {"cai": "#ff4d4d", "espectador": "#ff4d4d", "longe": "#ff4d4d", "barato": "#ff4d4d", "explode": "#FACC15"}
 
