@@ -41,7 +41,7 @@
     {
       "start": 1.78,
       "end": 3.42,
-      "text": "inteiro subir um milímetro, sêo",
+      "text": "inteiro subir um milímetro, são",
       "words": [
         {
           "word": "inteiro",
@@ -64,7 +64,7 @@
           "end": 2.96
         },
         {
-          "word": "sêo",
+          "word": "são",
           "start": 3.06,
           "end": 3.42
         }
