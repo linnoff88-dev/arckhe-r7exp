@@ -2,7 +2,7 @@
 """r7exp vertical (9:16) — "Musk: os humanoides vão mudar tudo" (21/10/2026), lives6.
 
 Molde: reels/thwaites/gera_v.py. Diferença: o avatar abre em MEIA TELA (1080x960, embaixo) até "desenho" e vai para o PiP.
-Blocos: abertura (capa) · cérebro sem mãos → golfinho → curva de valor · escada log 1×…1.000.000× (palpite) ·
+Blocos: abertura (capa) · cérebro sem mãos → golfinho → curva de valor · escada log 1ׅ1.000.000× (palpite) ·
 dinheiro → watts e toneladas · Marcos e os dois caminhos · plano em 3 passos · participante ou espectador + ARCKHÉ AI.
 Uso: python3 gera_v.py [--falso]   Precisa: tempos/w/words.json, cena/assets/avatar.mp4, imagens. Saída: cena/index.html
 """
