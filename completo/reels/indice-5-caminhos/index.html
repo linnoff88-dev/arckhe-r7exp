@@ -1,89 +1,35 @@
-<!doctype html>
-<html lang="pt-BR" data-resolution="portrait">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon"><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-<style>
-@font-face { font-family:"Sora"; src:url("assets/fonts/sora-latin-700-normal.woff2") format("woff2"); font-weight:700; }
-@font-face { font-family:"Inter"; src:url("assets/fonts/Inter-700.woff2") format("woff2"); font-weight:700; }
-@font-face { font-family:"Montserrat"; src:url("assets/fonts/Montserrat-Black.ttf") format("truetype"); font-weight:900; }
-* { margin:0; padding:0; box-sizing:border-box; }
-html, body { width:1080px; height:1920px; overflow:hidden; background:#0a0a14; }
-#root { width:100%; height:100%; position:relative; background:#0a0a14; color:#fff; font-family:Inter, sans-serif; }
-.clip { position:absolute; }
-.full { inset:0; }
-#hdr { left:0; top:0; width:1080px; height:170px; padding:22px 40px 0; }
-.chip { display:inline-block; font-family:Sora; font-weight:700; font-size:26px; letter-spacing:.14em; padding:7px 16px; border-radius:999px; background:#6C67BD; color:#14110a; }
-.marca { position:absolute; right:40px; top:28px; font-family:Sora; font-weight:700; font-size:28px; letter-spacing:.14em; color:#6C67BD; }
-.marca span { color:#ECECF1; }
-.nome { font-family:Montserrat; font-weight:900; font-size:76px; line-height:1; margin-top:12px; white-space:nowrap; text-transform:uppercase; }
-#expw { position:absolute; left:0; top:170px; width:1080px; height:608px; overflow:hidden; }
-#exp { position:absolute; left:0; top:0; width:1080px; height:608px; object-fit:cover; }
-#avw { position:absolute; left:0; top:778px; width:1080px; height:560px; overflow:hidden; border-top:4px solid #6C67BD; border-bottom:4px solid #6C67BD; }
-#av { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 22%; }
-#banda { left:0; top:1338px; width:1080px; height:582px; overflow:hidden; }
-#banda img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform-origin:50% 40%; }
-#banda .sombra { position:absolute; inset:0; background:linear-gradient(180deg, rgba(12,12,16,.55) 0%, rgba(12,12,16,0) 30%); }
-.rot { position:absolute; left:40px; top:26px; font-family:Sora; font-weight:700; font-size:30px; letter-spacing:.06em; padding:8px 18px; border-radius:12px; background:rgba(12,12,16,.85); opacity:0; }
-#legenda { left:0; top:0; width:1080px; height:1920px; }
-.cap { position:absolute; left:30px; right:30px; top:1196px; text-align:center; font-family:Montserrat; font-weight:900; font-size:68px; line-height:1.05; text-transform:uppercase; opacity:0;
-       color:#fff; -webkit-text-stroke:10px #000; paint-order:stroke fill; }
-.cap b { font-weight:900; }
-#capa img { width:100%; height:100%; object-fit:cover; }
-.fim { background:#0a0a14; opacity:0; }
-.fim h2 { position:absolute; left:40px; right:40px; text-align:center; font-family:Montserrat; font-weight:900; text-transform:uppercase; line-height:1; }
-.grade { position:absolute; left:40px; right:40px; top:480px; display:grid; grid-template-columns:1fr 1fr; gap:22px; }
-.cel { border-radius:16px; overflow:hidden; background:#1a1a2e; opacity:0; }
-.cel img { width:100%; height:300px; object-fit:cover; display:block; }
-.cel span { display:block; padding:12px 10px; font-family:Sora; font-weight:700; font-size:28px; text-align:center; }
-.lista { position:absolute; left:90px; right:90px; top:520px; }
-.li { display:flex; align-items:center; gap:24px; margin-bottom:34px; font-family:Sora; font-weight:700; font-size:50px; opacity:0; }
-.li i { flex:none; width:30px; height:30px; border-radius:50%; }
-.sub { position:absolute; left:40px; right:40px; text-align:center; font-family:Sora; font-weight:700; font-size:40px; color:#c9c9d2; line-height:1.3; opacity:0; }
-.pill { display:inline-block; margin-top:22px; font-family:Sora; font-weight:700; font-size:44px; padding:14px 40px; border-radius:999px; background:#6C67BD; color:#0a0a14; }
-
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style></head>
-<body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="43.59" data-width="1080" data-height="1920">
- <div id="hdr" class="clip" data-start="0" data-duration="40.09" data-track-index="1"><span class="chip">A PARTIR DE 2027</span>
-  <div class="marca">ARCKHÉ <span>· 5 FUTUROS</span></div><div class="nome" style="color:#6C67BD;font-size:76px">5 CAMINHOS</div></div>
- <div id="expw"><video id="exp" class="clip" src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/" data-start="0" data-duration="40.09" data-media-start="0.000" data-track-index="2" data-volume="0" muted playsinline></video></div>
- <div id="avw">
-  <video id="av" src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/" data-start="0" data-duration="40.09" data-track-index="4" data-has-audio="true" data-volume="1" playsinline></video></div>
- <div id="banda" class="clip" data-start="0" data-duration="40.09" data-track-index="5"><img id="bi0" src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/"><img id="bi1" src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/"><img id="bi2" src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/"><img id="bi3" src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/"><img id="bi4" src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/"><img id="bi5" src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/"><div class="sombra"></div><div class="rot" id="br0" style="color:#ECECF1">A ANA · 2026</div><div class="rot" id="br1" style="color:#ff4d4d">2040 · EXTINÇÃO TOTAL</div><div class="rot" id="br2" style="color:#e052e6">2040 · ZOOLÓGICO HUMANO</div><div class="rot" id="br3" style="color:#6c67bd">2040 · GOVERNO MUNDIAL DA IA</div><div class="rot" id="br4" style="color:#4ade80">2040 · PARAÍSO FEITO PELA IA</div><div class="rot" id="br5" style="color:#a78bfa">2040 · UTOPIA VERDADEIRA</div></div>
- <div id="legenda" class="clip" data-start="0" data-duration="40.09" data-track-index="10"><div class="cap" id="cap0"><b data-t="0.00">O</b> <b data-t="0.18">mundo</b> <b data-t="0.38">vai</b></div><div class="cap" id="cap1"><b data-t="0.54">mudar</b></div><div class="cap" id="cap2"><b data-t="0.88">e</b> <b data-t="1.18">você</b> <b data-t="1.36">vai</b></div><div class="cap" id="cap3"><b data-t="1.48">junto</b></div><div class="cap" id="cap4"><b data-t="1.86">A</b> <b data-t="2.12">pergunta</b> <b data-t="2.38">é</b></div><div class="cap" id="cap5"><b data-t="2.66">será</b> <b data-t="3.00">que</b> <b data-t="3.18">você</b></div><div class="cap" id="cap6"><b data-t="3.36">tem</b> <b data-t="3.56">escolha?</b></div><div class="cap" id="cap7"><b data-t="4.12">Um</b> <b data-t="4.50">grupo</b> <b data-t="4.68">de</b></div><div class="cap" id="cap8"><b data-t="4.82">pesquisadores</b></div><div class="cap" id="cap9"><b data-t="5.48">liderado</b> <b data-t="5.94">por</b> <b data-t="6.10">um</b></div><div class="cap" id="cap10"><b data-t="6.22">ex-funcionário</b> <b data-t="6.76">da</b> <b data-t="6.86">OpenAI</b></div><div class="cap" id="cap11"><b data-t="7.40">escreveu</b> <b data-t="7.94">um</b> <b data-t="7.96">cenário</b></div><div class="cap" id="cap12"><b data-t="8.32">chamado</b> <b data-t="8.54">AI</b> <b data-t="9.00">2027</b></div><div class="cap" id="cap13"><b data-t="10.80">Nele</b></div><div class="cap" id="cap14"><b data-t="11.38">em</b> <b data-t="11.52">2027</b></div><div class="cap" id="cap15"><b data-t="12.64">a</b> <b data-t="12.78">inteligência</b> <b data-t="13.24">artificial</b></div><div class="cap" id="cap16"><b data-t="13.50">já</b> <b data-t="14.06">programa</b> <b data-t="14.38">melhor</b></div><div class="cap" id="cap17"><b data-t="14.68">que</b> <b data-t="14.94">os</b> <b data-t="15.00">melhores</b></div><div class="cap" id="cap18"><b data-t="15.22">programadores</b> <b data-t="15.80">e</b> <b data-t="16.12">começa</b></div><div class="cap" id="cap19"><b data-t="16.42">a</b> <b data-t="16.56">acelerar</b> <b data-t="17.02">a</b></div><div class="cap" id="cap20"><b data-t="17.08">própria</b> <b data-t="17.28">pesquisa</b></div><div class="cap" id="cap21"><b data-t="18.08">Os</b> <b data-t="18.34">próprios</b> <b data-t="18.62">autores</b></div><div class="cap" id="cap22"><b data-t="18.96">dizem</b> <b data-t="19.26">que</b> <b data-t="19.34">pode</b></div><div class="cap" id="cap23"><b data-t="19.52">demorar</b> <b data-t="19.86">mais</b></div><div class="cap" id="cap24"><b data-t="20.26">mas</b> <b data-t="20.64">uma</b> <b data-t="20.78">parte</b></div><div class="cap" id="cap25"><b data-t="21.02">já</b> <b data-t="21.18">começou</b></div><div class="cap" id="cap26"><b data-t="21.72">Stanford</b> <b data-t="22.20">mediu</b> <b data-t="22.74">que</b></div><div class="cap" id="cap27"><b data-t="22.86">jovens</b> <b data-t="23.24">nas</b> <b data-t="23.40">funções</b></div><div class="cap" id="cap28"><b data-t="23.70">mais</b> <b data-t="23.94">expostas</b> <b data-t="24.52">à</b></div><div class="cap" id="cap29"><b data-t="24.60">inteligência</b> <b data-t="25.06">artificial</b> <b data-t="25.40">já</b></div><div class="cap" id="cap30"><b data-t="25.98">estão</b> <b data-t="26.22">19</b> <b data-t="26.46">%</b></div><div class="cap" id="cap31"><b data-t="26.86">abaixo</b> <b data-t="27.36">no</b> <b data-t="27.46">emprego</b></div><div class="cap" id="cap32"><b data-t="27.82">Daqui</b> <b data-t="28.50">pra</b> <b data-t="28.60">frente</b></div><div class="cap" id="cap33"><b data-t="28.92">a</b> <b data-t="29.00">história</b> <b data-t="29.22">pode</b></div><div class="cap" id="cap34"><b data-t="29.48">seguir</b> <b data-t="29.74">cinco</b> <b data-t="30.00">caminhos</b></div><div class="cap" id="cap35"><b data-t="30.46">Vamos</b> <b data-t="30.98">seguir</b> <b data-t="31.30">uma</b></div><div class="cap" id="cap36"><b data-t="31.48">pessoa</b> <b data-t="31.72">por</b> <b data-t="31.92">todos</b></div><div class="cap" id="cap37"><b data-t="32.18">eles</b> <b data-t="32.42">A</b> <b data-t="32.74">Ana</b></div><div class="cap" id="cap38"><b data-t="33.00">30</b> <b data-t="33.58">anos</b></div><div class="cap" id="cap39"><b data-t="34.00">vida</b> <b data-t="34.12">corrida</b></div><div class="cap" id="cap40"><b data-t="34.58">mas</b> <b data-t="34.88">quem</b> <b data-t="35.04">decide</b></div><div class="cap" id="cap41"><b data-t="35.32">é</b> <b data-t="35.46">ela</b> <b data-t="35.66">Em</b></div><div class="cap" id="cap42"><b data-t="36.08">cada</b> <b data-t="36.24">futuro</b></div><div class="cap" id="cap43"><b data-t="36.66">você</b> <b data-t="36.82">vê</b> <b data-t="36.98">como</b></div><div class="cap" id="cap44"><b data-t="37.10">ela</b> <b data-t="37.26">vive</b> <b data-t="37.48">O</b></div><div class="cap" id="cap45"><b data-t="37.76">que</b> <b data-t="37.92">leva</b> <b data-t="38.06">até</b></div><div class="cap" id="cap46"><b data-t="38.36">lá</b> <b data-t="38.58">e</b> <b data-t="38.82">como</b></div><div class="cap" id="cap47"><b data-t="39.06">se</b> <b data-t="39.16">adaptar</b> <b data-t="39.58">para</b></div><div class="cap" id="cap48"><b data-t="39.70">não</b> <b data-t="39.82">ser</b> <b data-t="39.98">a</b></div></div>
- <div id="fim" class="clip full fim" data-start="39.69" data-duration="3.90" data-track-index="11"><h2 style="top:240px;font-size:150px;color:#6C67BD">QUAL É</h2><h2 style="top:390px;font-size:110px;color:#fff">O SEU?</h2><div class="lista" style="top:600px"><div class="li" id="l0"><i style="background:#ff4d4d"></i><span style="color:#ff4d4d">EXTINÇÃO TOTAL</span></div><div class="li" id="l1"><i style="background:#e052e6"></i><span style="color:#e052e6">ZOOLÓGICO HUMANO</span></div><div class="li" id="l2"><i style="background:#6c67bd"></i><span style="color:#6c67bd">GOVERNO MUNDIAL DA IA</span></div><div class="li" id="l3"><i style="background:#4ade80"></i><span style="color:#4ade80">PARAÍSO FEITO PELA IA</span></div><div class="li" id="l4"><i style="background:#a78bfa"></i><span style="color:#a78bfa">UTOPIA VERDADEIRA</span></div></div><div class="sub" id="fsub" style="top:1300px">um reel para cada caminho<br><span class="pill">vídeo completo no canal</span></div></div>
- <div id="capa" class="clip full" data-start="0" data-duration="2.33" data-track-index="12"><img src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/"></div>
-</div>
-<script>
-const tl = gsap.timeline({ paused: true });
+<!doctype html> <html lang="pt-BR" data-resolution="portrait"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"><meta charset="UTF-8"><meta name="viewport" content="width=1080,height=1920"> <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script> <style>@font-face{font-family:Sora;src:url("assets/fonts/sora-latin-700-normal.woff2") format("woff2");font-weight:700}@font-face{font-family:Inter;src:url("assets/fonts/Inter-700.woff2") format("woff2");font-weight:700}@font-face{font-family:Montserrat;src:url("assets/fonts/Montserrat-Black.ttf") format("truetype");font-weight:900}*{margin:0;padding:0;box-sizing:border-box}body,html{width:1080px;height:1920px;overflow:hidden;background:#0a0a14}#root{width:100%;height:100%;position:relative;background:#0a0a14;color:#fff;font-family:Inter,sans-serif}.clip{position:absolute}.full{inset:0}#hdr{left:0;top:0;width:1080px;height:170px;padding:22px 40px 0}.chip{display:inline-block;font-family:Sora;font-weight:700;font-size:26px;letter-spacing:.14em;padding:7px 16px;border-radius:999px;background:#6c67bd;color:#14110a}.marca{position:absolute;right:40px;top:28px;font-family:Sora;font-weight:700;font-size:28px;letter-spacing:.14em;color:#6c67bd}.marca span{color:#ececf1}.nome{font-family:Montserrat;font-weight:900;font-size:76px;line-height:1;margin-top:12px;white-space:nowrap;text-transform:uppercase}#expw{position:absolute;left:0;top:170px;width:1080px;height:608px;overflow:hidden}#exp{position:absolute;left:0;top:0;width:1080px;height:608px;object-fit:cover}#avw{position:absolute;left:0;top:778px;width:1080px;height:560px;overflow:hidden;border-top:4px solid #6c67bd;border-bottom:4px solid #6c67bd}#av{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}#banda{left:0;top:1338px;width:1080px;height:582px;overflow:hidden}#banda img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform-origin:50% 40%}#banda .sombra{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,16,.55) 0,rgba(12,12,16,0) 30%)}.rot{position:absolute;left:40px;top:26px;font-family:Sora;font-weight:700;font-size:30px;letter-spacing:.06em;padding:8px 18px;border-radius:12px;background:rgba(12,12,16,.85);opacity:0}#legenda{left:0;top:0;width:1080px;height:1920px}.cap{position:absolute;left:30px;right:30px;top:1196px;text-align:center;font-family:Montserrat;font-weight:900;font-size:68px;line-height:1.05;text-transform:uppercase;opacity:0;color:#fff;-webkit-text-stroke:10px #000;paint-order:stroke fill}.cap b{font-weight:900}#capa img{width:100%;height:100%;object-fit:cover}.fim{background:#0a0a14;opacity:0}.fim h2{position:absolute;left:40px;right:40px;text-align:center;font-family:Montserrat;font-weight:900;text-transform:uppercase;line-height:1}.grade{position:absolute;left:40px;right:40px;top:480px;display:grid;grid-template-columns:1fr 1fr;gap:22px}.cel{border-radius:16px;overflow:hidden;background:#1a1a2e;opacity:0}.cel img{width:100%;height:300px;object-fit:cover;display:block}.cel span{display:block;padding:12px 10px;font-family:Sora;font-weight:700;font-size:28px;text-align:center}.lista{position:absolute;left:90px;right:90px;top:520px}.li{display:flex;align-items:center;gap:24px;margin-bottom:34px;font-family:Sora;font-weight:700;font-size:50px;opacity:0}.li i{flex:none;width:30px;height:30px;border-radius:50%}.sub{position:absolute;left:40px;right:40px;text-align:center;font-family:Sora;font-weight:700;font-size:40px;color:#c9c9d2;line-height:1.3;opacity:0}.pill{display:inline-block;margin-top:22px;font-family:Sora;font-weight:700;font-size:44px;padding:14px 40px;border-radius:999px;background:#6c67bd;color:#0a0a14}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style></head> <body> <div id="root" data-composition-id="main" data-start="0" data-duration="43.59" data-width="1080" data-height="1920"> <div id="hdr" class="clip" data-start="0" data-duration="40.09" data-track-index="1"><span class="chip">A PARTIR DE 2027</span> <div class="marca">ARCKHÉ <span>· 5 FUTUROS</span></div><div class="nome" style="color:#6c67bd;font-size:76px">5 CAMINHOS</div></div> <div id="expw"><video id="exp" class="clip" src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/" data-start="0" data-duration="40.09" data-media-start="0.000" data-track-index="2" data-volume="0" muted playsinline></video></div> <div id="avw"> <video id="av" src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/" data-start="0" data-duration="40.09" data-track-index="4" data-has-audio="true" data-volume="1" playsinline></video></div> <div id="banda" class="clip" data-start="0" data-duration="40.09" data-track-index="5"><img id="bi0" src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/"><img id="bi1" src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/"><img id="bi2" src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/"><img id="bi3" src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/"><img id="bi4" src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/"><img id="bi5" src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/"><div class="sombra"></div><div class="rot" id="br0" style="color:#ececf1">A ANA · 2026</div><div class="rot" id="br1" style="color:#ff4d4d">2040 · EXTINÇÃO TOTAL</div><div class="rot" id="br2" style="color:#e052e6">2040 · ZOOLÓGICO HUMANO</div><div class="rot" id="br3" style="color:#6c67bd">2040 · GOVERNO MUNDIAL DA IA</div><div class="rot" id="br4" style="color:#4ade80">2040 · PARAÍSO FEITO PELA IA</div><div class="rot" id="br5" style="color:#a78bfa">2040 · UTOPIA VERDADEIRA</div></div> <div id="legenda" class="clip" data-start="0" data-duration="40.09" data-track-index="10"><div class="cap" id="cap0"><b data-t="0.00">O</b> <b data-t="0.18">mundo</b> <b data-t="0.38">vai</b></div><div class="cap" id="cap1"><b data-t="0.54">mudar</b></div><div class="cap" id="cap2"><b data-t="0.88">e</b> <b data-t="1.18">você</b> <b data-t="1.36">vai</b></div><div class="cap" id="cap3"><b data-t="1.48">junto</b></div><div class="cap" id="cap4"><b data-t="1.86">A</b> <b data-t="2.12">pergunta</b> <b data-t="2.38">é</b></div><div class="cap" id="cap5"><b data-t="2.66">será</b> <b data-t="3.00">que</b> <b data-t="3.18">você</b></div><div class="cap" id="cap6"><b data-t="3.36">tem</b> <b data-t="3.56">escolha?</b></div><div class="cap" id="cap7"><b data-t="4.12">Um</b> <b data-t="4.50">grupo</b> <b data-t="4.68">de</b></div><div class="cap" id="cap8"><b data-t="4.82">pesquisadores</b></div><div class="cap" id="cap9"><b data-t="5.48">liderado</b> <b data-t="5.94">por</b> <b data-t="6.10">um</b></div><div class="cap" id="cap10"><b data-t="6.22">ex-funcionário</b> <b data-t="6.76">da</b> <b data-t="6.86">OpenAI</b></div><div class="cap" id="cap11"><b data-t="7.40">escreveu</b> <b data-t="7.94">um</b> <b data-t="7.96">cenário</b></div><div class="cap" id="cap12"><b data-t="8.32">chamado</b> <b data-t="8.54">AI</b> <b data-t="9.00">2027</b></div><div class="cap" id="cap13"><b data-t="10.80">Nele</b></div><div class="cap" id="cap14"><b data-t="11.38">em</b> <b data-t="11.52">2027</b></div><div class="cap" id="cap15"><b data-t="12.64">a</b> <b data-t="12.78">inteligência</b> <b data-t="13.24">artificial</b></div><div class="cap" id="cap16"><b data-t="13.50">já</b> <b data-t="14.06">programa</b> <b data-t="14.38">melhor</b></div><div class="cap" id="cap17"><b data-t="14.68">que</b> <b data-t="14.94">os</b> <b data-t="15.00">melhores</b></div><div class="cap" id="cap18"><b data-t="15.22">programadores</b> <b data-t="15.80">e</b> <b data-t="16.12">começa</b></div><div class="cap" id="cap19"><b data-t="16.42">a</b> <b data-t="16.56">acelerar</b> <b data-t="17.02">a</b></div><div class="cap" id="cap20"><b data-t="17.08">própria</b> <b data-t="17.28">pesquisa</b></div><div class="cap" id="cap21"><b data-t="18.08">Os</b> <b data-t="18.34">próprios</b> <b data-t="18.62">autores</b></div><div class="cap" id="cap22"><b data-t="18.96">dizem</b> <b data-t="19.26">que</b> <b data-t="19.34">pode</b></div><div class="cap" id="cap23"><b data-t="19.52">demorar</b> <b data-t="19.86">mais</b></div><div class="cap" id="cap24"><b data-t="20.26">mas</b> <b data-t="20.64">uma</b> <b data-t="20.78">parte</b></div><div class="cap" id="cap25"><b data-t="21.02">já</b> <b data-t="21.18">começou</b></div><div class="cap" id="cap26"><b data-t="21.72">Stanford</b> <b data-t="22.20">mediu</b> <b data-t="22.74">que</b></div><div class="cap" id="cap27"><b data-t="22.86">jovens</b> <b data-t="23.24">nas</b> <b data-t="23.40">funções</b></div><div class="cap" id="cap28"><b data-t="23.70">mais</b> <b data-t="23.94">expostas</b> <b data-t="24.52">à</b></div><div class="cap" id="cap29"><b data-t="24.60">inteligência</b> <b data-t="25.06">artificial</b> <b data-t="25.40">já</b></div><div class="cap" id="cap30"><b data-t="25.98">estão</b> <b data-t="26.22">19</b> <b data-t="26.46">%</b></div><div class="cap" id="cap31"><b data-t="26.86">abaixo</b> <b data-t="27.36">no</b> <b data-t="27.46">emprego</b></div><div class="cap" id="cap32"><b data-t="27.82">Daqui</b> <b data-t="28.50">pra</b> <b data-t="28.60">frente</b></div><div class="cap" id="cap33"><b data-t="28.92">a</b> <b data-t="29.00">história</b> <b data-t="29.22">pode</b></div><div class="cap" id="cap34"><b data-t="29.48">seguir</b> <b data-t="29.74">cinco</b> <b data-t="30.00">caminhos</b></div><div class="cap" id="cap35"><b data-t="30.46">Vamos</b> <b data-t="30.98">seguir</b> <b data-t="31.30">uma</b></div><div class="cap" id="cap36"><b data-t="31.48">pessoa</b> <b data-t="31.72">por</b> <b data-t="31.92">todos</b></div><div class="cap" id="cap37"><b data-t="32.18">eles</b> <b data-t="32.42">A</b> <b data-t="32.74">Ana</b></div><div class="cap" id="cap38"><b data-t="33.00">30</b> <b data-t="33.58">anos</b></div><div class="cap" id="cap39"><b data-t="34.00">vida</b> <b data-t="34.12">corrida</b></div><div class="cap" id="cap40"><b data-t="34.58">mas</b> <b data-t="34.88">quem</b> <b data-t="35.04">decide</b></div><div class="cap" id="cap41"><b data-t="35.32">é</b> <b data-t="35.46">ela</b> <b data-t="35.66">Em</b></div><div class="cap" id="cap42"><b data-t="36.08">cada</b> <b data-t="36.24">futuro</b></div><div class="cap" id="cap43"><b data-t="36.66">você</b> <b data-t="36.82">vê</b> <b data-t="36.98">como</b></div><div class="cap" id="cap44"><b data-t="37.10">ela</b> <b data-t="37.26">vive</b> <b data-t="37.48">O</b></div><div class="cap" id="cap45"><b data-t="37.76">que</b> <b data-t="37.92">leva</b> <b data-t="38.06">até</b></div><div class="cap" id="cap46"><b data-t="38.36">lá</b> <b data-t="38.58">e</b> <b data-t="38.82">como</b></div><div class="cap" id="cap47"><b data-t="39.06">se</b> <b data-t="39.16">adaptar</b> <b data-t="39.58">para</b></div><div class="cap" id="cap48"><b data-t="39.70">não</b> <b data-t="39.82">ser</b> <b data-t="39.98">a</b></div></div> <div id="fim" class="clip full fim" data-start="39.69" data-duration="3.90" data-track-index="11"><h2 style="top:240px;font-size:150px;color:#6c67bd">QUAL É</h2><h2 style="top:390px;font-size:110px;color:#fff">O SEU?</h2><div class="lista" style="top:600px"><div class="li" id="l0"><i style="background:#ff4d4d"></i><span style="color:#ff4d4d">EXTINÇÃO TOTAL</span></div><div class="li" id="l1"><i style="background:#e052e6"></i><span style="color:#e052e6">ZOOLÓGICO HUMANO</span></div><div class="li" id="l2"><i style="background:#6c67bd"></i><span style="color:#6c67bd">GOVERNO MUNDIAL DA IA</span></div><div class="li" id="l3"><i style="background:#4ade80"></i><span style="color:#4ade80">PARAÍSO FEITO PELA IA</span></div><div class="li" id="l4"><i style="background:#a78bfa"></i><span style="color:#a78bfa">UTOPIA VERDADEIRA</span></div></div><div class="sub" id="fsub" style="top:1300px">um reel para cada caminho<br><span class="pill">vídeo completo no canal</span></div></div> <div id="capa" class="clip full" data-start="0" data-duration="2.33" data-track-index="12"><img src="https://linnoff88-dev.github.io/arckhe-r7exp/completo/reels/indice-5-caminhos/"></div> </div> <script> const tl = gsap.timeline({ paused: true });
 tl.to("#fim", {opacity:1, duration:0.4}, 39.69);
 tl.set("#cap0", {opacity:1}, -0.05); tl.set("#cap0", {opacity:0}, 0.49);
 tl.set("#cap0 b:nth-child(1)", {color:"#6C67BD"}, 0.00); tl.set("#cap0 b:nth-child(1)", {color:"#fff"}, 0.45);
@@ -298,6 +244,45 @@ tl.to("#l3", {opacity:1, duration:0.25}, 40.89);
 tl.to("#l4", {opacity:1, duration:0.25}, 41.14);
 tl.to("#fsub", {opacity:1, duration:0.3}, 41.49);
 window.__timelines["main"] = tl;
-tl.seek(0);
-</script>
+tl.seek(0); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
 </body></html>

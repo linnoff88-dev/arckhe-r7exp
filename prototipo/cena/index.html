@@ -1,285 +1,35 @@
-<!doctype html>
-<html lang="pt-BR" data-resolution="landscape">
-  <head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1920, height=1080" />
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-    <style>
-      @font-face { font-family: "Sora"; src: url("assets/fonts/sora-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
-      @font-face { font-family: "Sora"; src: url("assets/fonts/sora-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
-      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-500.woff2") format("woff2"); font-weight: 500; }
-      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-700.woff2") format("woff2"); font-weight: 700; }
-      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat-Black.ttf") format("truetype"); font-weight: 900; }
-      :root { --bg:#0a0a14; --am:#6C67BD; --tx:#ECECF1; --mu:#9a97a8; --zoo:#e052e6; --red:#ff4d4d; --vd:#4ade80; }
-      * { margin:0; padding:0; box-sizing:border-box; }
-      html, body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); }
-      #root { width:100%; height:100%; position:relative; font-family:Inter, sans-serif; color:var(--tx); background:var(--bg); }
-      .full { position:absolute; inset:0; }
-      .scene { position:absolute; inset:0; }
-      .in { position:absolute; inset:0; opacity:0; }
-      .opaque { background:var(--bg); }
-
-      /* mapa */
-      #cam { position:absolute; inset:0; transform-origin:1150px 640px; }
-      #mapa text { font-family:Sora, sans-serif; font-weight:700; }
-      .lbl { font-size:30px; letter-spacing:.02em; }
-      .axis { font-size:30px; fill:#f4f4f5; }
-
-      /* topo */
-      #marca { position:absolute; left:40px; top:26px; padding:8px 16px; border-radius:10px; background:rgba(12,12,16,.82); font-family:Sora; font-weight:700; font-size:24px; letter-spacing:.14em; color:var(--am); }
-      #marca span { color:var(--tx); }
-      #fonte { position:absolute; right:40px; top:28px; padding:8px 14px; border-radius:10px; background:rgba(12,12,16,.82); font-size:20px; color:#c9c9d2; }
-
-      /* titulos */
-      .big { position:absolute; font-family:Sora; font-weight:700; letter-spacing:-.01em; }
-      .chip { display:inline-block; font-family:Sora; font-weight:700; font-size:22px; letter-spacing:.14em; padding:8px 16px; border-radius:999px; }
-
-      /* legenda */
-      .cap { position:absolute; left:0; right:0; bottom:44px; text-align:center; font-family:Montserrat; font-weight:900; font-size:60px; text-transform:uppercase; opacity:0;
-             color:#fff; -webkit-text-stroke:8px #000; paint-order:stroke fill; letter-spacing:.01em; }
-      .cap b { font-weight:900; }
-
-      /* cena B */
-      .card { position:absolute; background:rgba(22,22,30,.92); border:1px solid #2c2c38; border-radius:18px; }
-      .row { display:flex; align-items:center; gap:22px; font-size:40px; font-weight:700; margin-top:30px; opacity:0; }
-      .num { flex:none; width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:Sora; font-size:28px; color:#0a0a14; background:var(--am); }
-
-      /* cena C/D */
-      .foto { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-      .grad { position:absolute; inset:0; background:linear-gradient(180deg, rgba(12,12,16,.55) 0%, rgba(12,12,16,0) 28%, rgba(12,12,16,0) 55%, rgba(12,12,16,.92) 100%); }
-      .stamp { position:absolute; left:56px; top:96px; font-family:Sora; font-weight:700; font-size:78px; line-height:1; color:#fff; text-shadow:0 4px 24px rgba(0,0,0,.6); }
-      .stamp small { display:inline-block; background:rgba(12,12,16,.85); padding:6px 12px; border-radius:8px; font-size:26px; letter-spacing:.16em; color:var(--am); margin-bottom:12px; }
-      .tag { position:absolute; font-family:Sora; font-weight:700; font-size:34px; padding:12px 24px; border-radius:12px; background:rgba(12,12,16,.85); border:2px solid #444; opacity:0; }
-      .strip { position:absolute; left:56px; right:56px; top:760px; display:flex; gap:18px; justify-content:center; }
-      .it { font-family:Sora; font-weight:700; font-size:32px; padding:16px 26px; border-radius:14px; background:rgba(12,12,16,.88); border:2px solid #333; opacity:0; display:flex; gap:12px; align-items:center; }
-      .ok { border-color:var(--vd); } .ok i { color:var(--vd); font-style:normal; }
-      .no { border-color:#666; color:#bbb; } .no i { color:#999; font-style:normal; }
-      .bad { border-color:var(--red); background:rgba(80,10,10,.9); font-size:40px; } .bad i { color:var(--red); font-style:normal; }
-
-      /* cena E */
-      #meter { position:absolute; right:80px; top:150px; width:640px; padding:30px 36px; opacity:0; }
-      .bar { height:34px; border-radius:8px; background:#22222c; margin:10px 0 22px; overflow:hidden; }
-      .bar div { height:100%; width:0%; border-radius:8px; }
-      .blab { font-family:Sora; font-weight:700; font-size:28px; letter-spacing:.1em; display:flex; justify-content:space-between; }
-
-      /* cena F */
-      .node { position:absolute; top:400px; width:380px; height:270px; padding:30px; border-radius:18px; background:rgba(18,18,26,.94); border:2px solid #2c2c38; opacity:.25; }
-      .node .n { font-family:Sora; font-weight:700; font-size:24px; color:var(--mu); letter-spacing:.14em; }
-      .node .t { font-family:Sora; font-weight:700; font-size:36px; line-height:1.18; margin-top:16px; }
-      .node .s { font-size:24px; color:var(--mu); margin-top:12px; }
-      .seta { position:absolute; top:518px; width:60px; height:34px; opacity:.2; }
-
-      /* cena G */
-      .thumb { position:absolute; width:120px; height:120px; border-radius:50%; overflow:hidden; border:4px solid var(--zoo); opacity:0; }
-      .thumb img { width:100%; height:100%; object-fit:cover; object-position:30% 30%; }
-      .q { position:absolute; width:96px; height:96px; border-radius:50%; border:3px dashed #888; display:flex; align-items:center; justify-content:center; font-family:Sora; font-weight:700; font-size:46px; color:#aaa; background:rgba(12,12,16,.9); opacity:0; }
-      #fim { position:absolute; left:0; right:0; top:330px; text-align:center; opacity:0; }
-      #fim h2 { font-family:Sora; font-weight:700; font-size:92px; color:#fff; }
-      #fim h2 em { color:var(--am); font-style:normal; }
-      .pill { display:inline-block; margin-top:36px; font-family:Sora; font-weight:700; font-size:40px; padding:16px 44px; border-radius:999px; background:var(--am); color:#0a0a14; }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-  </head>
-  <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="86" data-width="1920" data-height="1080">
-
-      <audio id="vo" src="assets/narracao.wav" data-start="0" data-duration="84.2" data-track-index="9" data-volume="1"></audio>
-
-      <!-- ===== MAPA (sempre presente; as cenas opacas cobrem) ===== -->
-      <div id="mapaClip" class="clip full" data-start="0" data-duration="86" data-track-index="0">
-        <div id="cam">
-          <svg id="mapa" width="1920" height="1080" viewBox="0 50 1920 1080">
-            <defs>
-              <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1200"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-              <mask id="mU" maskUnits="userSpaceOnUse"><path id="uMask" d="M760,680 C840,520 900,470 1040,430 S1450,300 1700,170" stroke="#fff" stroke-width="30" fill="none"/></mask>
-              <marker id="ah" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#fff"/></marker>
-            </defs>
-            <g id="grade" stroke="#1d1d26" stroke-width="2">
-              <path d="M220,160 H1700 M220,240 H1700 M220,320 H1700 M220,400 H1700 M220,480 H1700 M220,560 H1700 M220,640 H1700 M220,720 H1700 M220,800 H1700 M220,880 H1700"/>
-              <path d="M300,160 V900 M400,160 V900 M500,160 V900 M600,160 V900 M700,160 V900 M800,160 V900 M900,160 V900 M1000,160 V900 M1100,160 V900 M1200,160 V900 M1300,160 V900 M1400,160 V900 M1500,160 V900 M1600,160 V900 M1700,160 V900"/>
-            </g>
-            <path d="M220,900 V150" stroke="#fff" stroke-width="4" marker-end="url(#ah)"/>
-            <path d="M220,900 H1720" stroke="#fff" stroke-width="4"/>
-            <text class="axis" transform="translate(170,530) rotate(-90)" text-anchor="middle" font-size="30">LIBERDADE E SOBREVIVÊNCIA</text>
-            <text class="axis" x="300" y="955" text-anchor="middle">PASSADO</text>
-            <text class="axis" x="760" y="955" text-anchor="middle">2026</text>
-            <text class="axis" x="920" y="955" text-anchor="middle">2030</text>
-            <text class="axis" x="1300" y="955" text-anchor="middle">2040</text>
-            <text class="axis" x="1700" y="955" text-anchor="middle">2050</text>
-
-            <!-- referência HOJE (cena E) -->
-            <g id="hoje" opacity="0"><path d="M760,680 H1700" stroke="#9a97a8" stroke-width="3" stroke-dasharray="10 10"/><text x="1700" y="712" text-anchor="end" fill="#9a97a8" font-size="26">NÍVEL DE HOJE</text></g>
-
-            <path id="lHist" d="M220,680 L760,680" stroke="#5ad1f0" stroke-width="7" fill="none" filter="url(#glow)"/>
-            <text id="tHist" x="250" y="728" fill="#5ad1f0" class="lbl" opacity="0">200 MIL ANOS DE HISTÓRIA</text>
-
-            <g id="gU" class="linha"><path id="lU" d="M760,680 C840,520 900,470 1040,430 S1450,300 1700,170" stroke="#a78bfa" stroke-width="7" stroke-dasharray="4 14" stroke-linecap="round" fill="none" mask="url(#mU)" filter="url(#glow)"/><text class="lbl" x="1700" y="258" text-anchor="end" fill="#a78bfa">UTOPIA VERDADEIRA</text></g>
-            <g id="gP" class="linha"><path id="lP" d="M760,680 C900,520 1020,380 1200,350 S1500,340 1700,340" stroke="#4ade80" stroke-width="7" fill="none" filter="url(#glow)"/><text class="lbl" x="1700" y="322" text-anchor="end" fill="#4ade80">PARAÍSO FEITO PELA IA</text></g>
-            <g id="gG" class="linha"><path id="lG" d="M760,680 C840,560 900,520 1040,520 L1700,520" stroke="#6c67bd" stroke-width="7" fill="none" filter="url(#glow)"/><text class="lbl" x="1700" y="502" text-anchor="end" fill="#6c67bd">GOVERNO MUNDIAL DA IA</text></g>
-            <g id="gZ" class="linha"><path id="lZ" d="M760,680 C830,630 880,615 940,618 S1060,650 1200,655 L1700,655" stroke="#e052e6" stroke-width="7" fill="none" filter="url(#glow)"/><text id="tZ" class="lbl" x="1700" y="637" text-anchor="end" fill="#e052e6">ZOOLÓGICO HUMANO</text></g>
-            <g id="gE" class="linha"><path id="lE" d="M760,680 C840,680 900,720 1000,800 S1200,880 1300,885 L1700,885" stroke="#ff4d4d" stroke-width="7" fill="none" filter="url(#glow)"/><text class="lbl" x="1700" y="867" text-anchor="end" fill="#ff4d4d">EXTINÇÃO TOTAL</text></g>
-
-            <g id="aqui" opacity="0">
-              <text x="610" y="500" text-anchor="middle" fill="#fff" font-size="40">ESTAMOS AQUI</text>
-              <path d="M600,520 C590,580 640,640 728,668" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#ah)"/>
-            </g>
-            <circle id="dot" cx="760" cy="680" r="17" fill="#fff" filter="url(#glow)" opacity="0"/>
-
-            <!-- anotações da cena E -->
-            <g id="sobe" opacity="0"><path d="M900,600 L900,540" stroke="#e052e6" stroke-width="5" marker-end="url(#ah)"/><text x="900" y="520" text-anchor="middle" fill="#fff" font-size="30">SOBE: PARECE MELHOR</text></g>
-            <g id="acomoda" opacity="0"><text x="1380" y="585" text-anchor="middle" fill="#fff" font-size="30">…E SE ACOMODA PERTO DE HOJE</text></g>
-          </svg>
-        </div>
-      </div>
-
-      <!-- ===== CENA B — O QUE É ===== -->
-      <div id="sB" class="clip scene" data-start="12.9" data-duration="13.9" data-track-index="1">
-        <div class="in opaque" id="sBin">
-          <svg width="900" height="1080" viewBox="0 0 900 1080" style="position:absolute;left:60px;top:0">
-            <defs><filter id="glow2"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-            <!-- robô: cabeça com visor -->
-            <g id="robo" opacity="0">
-              <rect x="350" y="150" width="160" height="150" rx="60" fill="#d9dbe0"/>
-              <rect x="372" y="195" width="116" height="52" rx="26" fill="#0b0b0f"/>
-              <rect x="408" y="300" width="44" height="30" fill="#b8bac0"/>
-            </g>
-            <g id="fios" stroke="#6c67bd" stroke-width="3" fill="none" opacity="0.9">
-              <path class="fio" d="M430,330 L180,640"/><path class="fio" d="M430,330 L310,640"/><path class="fio" d="M430,330 L430,640"/><path class="fio" d="M430,330 L550,640"/><path class="fio" d="M430,330 L680,640"/>
-            </g>
-            <g id="gente" fill="#ECECF1">
-              <g class="p"><circle cx="180" cy="660" r="22"/><rect x="160" y="690" width="40" height="80" rx="18"/></g>
-              <g class="p"><circle cx="310" cy="660" r="22"/><rect x="290" y="690" width="40" height="80" rx="18"/></g>
-              <g class="p"><circle cx="430" cy="660" r="22"/><rect x="410" y="690" width="40" height="80" rx="18"/></g>
-              <g class="p"><circle cx="550" cy="660" r="22"/><rect x="530" y="690" width="40" height="80" rx="18"/></g>
-              <g class="p"><circle cx="680" cy="660" r="22"/><rect x="660" y="690" width="40" height="80" rx="18"/></g>
-            </g>
-            <g id="coracoes" fill="#4ade80" opacity="0">
-              <path d="M180,618 l-12,-12 a8,8 0 0 1 12,-10 a8,8 0 0 1 12,10 z"/><path d="M310,618 l-12,-12 a8,8 0 0 1 12,-10 a8,8 0 0 1 12,10 z"/><path d="M430,618 l-12,-12 a8,8 0 0 1 12,-10 a8,8 0 0 1 12,10 z"/><path d="M550,618 l-12,-12 a8,8 0 0 1 12,-10 a8,8 0 0 1 12,10 z"/><path d="M680,618 l-12,-12 a8,8 0 0 1 12,-10 a8,8 0 0 1 12,10 z"/>
-            </g>
-            <path d="M80,790 H780" stroke="#3a3a46" stroke-width="4"/>
-            <path id="cupula" d="M90,790 C90,420 770,420 770,790" stroke="#e052e6" stroke-width="8" fill="rgba(224,82,230,.06)" filter="url(#glow2)"/>
-          </svg>
-          <div class="card" style="left:1000px; top:200px; width:840px; height:640px; padding:44px 52px;">
-            <div class="chip" style="background:rgba(224,82,230,.18); color:#f0a5f3;">O QUE É</div>
-            <div style="font-family:Sora; font-weight:700; font-size:58px; margin-top:20px;">Zoológico humano</div>
-            <div class="row" id="b1"><div class="num">1</div><div>Uma IA que <span style="color:var(--am)">decide tudo</span></div></div>
-            <div class="row" id="b2"><div class="num">2</div><div>Ela <span style="color:var(--am)">não nos destrói</span></div></div>
-            <div class="row" id="b3"><div class="num">3</div><div>Nos mantém <span style="color:var(--vd)">vivos e bem cuidados</span></div></div>
-            <div class="row" id="b4"><div class="num" style="background:var(--zoo)">4</div><div>…como animais <span style="color:var(--zoo)">num zoológico</span></div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== CENA C — ANA 2026 ===== -->
-      <div id="sC" class="clip scene" data-start="26.2" data-duration="9.0" data-track-index="2">
-        <div class="in" id="sCin">
-          <div class="full" id="cImg" style="overflow:hidden"><img class="foto" id="cFoto" src="assets/ana-2026.png" alt="Ana em 2026"/></div>
-          <div class="grad"></div>
-          <div class="stamp"><small>A PERSONAGEM</small>ANA · 2026</div>
-          <div class="tag" id="c1" style="left:120px; top:720px;">corrida</div>
-          <div class="tag" id="c2" style="left:340px; top:720px;">bagunçada</div>
-          <div class="tag" id="c3" style="left:620px; top:720px;">cheia de problemas</div>
-          <div class="tag" id="c4" style="left:120px; top:820px; font-size:52px; border-color:var(--am); color:var(--am);">✓ MAS É ELA QUEM DECIDE</div>
-        </div>
-      </div>
-
-      <!-- ===== CENA D — ANA 2040 NO ZOOLÓGICO ===== -->
-      <div id="sD" class="clip scene" data-start="34.5" data-duration="12.5" data-track-index="3">
-        <div class="in" id="sDin" style="opacity:1">
-          <div class="full" id="dReveal" style="overflow:hidden; clip-path:circle(0% at 44% 38%);">
-            <img class="foto" id="dFoto" src="assets/ana-2040-zoo.png" alt="Ana em 2040 no zoológico humano"/>
-            <div class="grad"></div>
-          </div>
-          <div class="full" id="dVidro" style="overflow:hidden; opacity:0;"><img class="foto" id="dFoto2" src="assets/ana-2040-vidro.png" alt="Ana com a mão no vidro da cúpula"/><div class="grad"></div></div>
-          <div class="stamp" id="dStamp" style="opacity:0"><small>A MESMA ANA</small>ANA · <span id="ano">2026</span></div>
-          <div class="strip">
-            <div class="it ok" id="d1"><i>✓</i>COMIDA</div>
-            <div class="it ok" id="d2"><i>✓</i>CASA</div>
-            <div class="it ok" id="d3"><i>✓</i>SAÚDE</div>
-            <div class="it no" id="d4"><i>—</i>TRABALHO</div>
-            <div class="it no" id="d5"><i>—</i>CONTAS</div>
-            <div class="it bad" id="d6"><i>✕</i>ESCOLHA</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== CENA E — medidor ===== -->
-      <div id="sE" class="clip scene" data-start="55.0" data-duration="4.6" data-track-index="4">
-        <div class="card" id="meter">
-          <div class="blab"><span style="color:var(--vd)">CONFORTO</span><span id="vC" style="color:var(--vd)">ALTO</span></div>
-          <div class="bar"><div id="bC" style="background:var(--vd)"></div></div>
-          <div class="blab"><span style="color:var(--red)">LIBERDADE</span><span style="color:var(--red)">BAIXA</span></div>
-          <div class="bar"><div id="bL" style="background:var(--red)"></div></div>
-          <div id="neq" style="font-family:Sora; font-weight:700; font-size:44px; opacity:0;">Conforto <span style="color:var(--am)">≠</span> liberdade</div>
-        </div>
-      </div>
-
-      <!-- ===== CENA F — O QUE LEVA ATÉ LÁ ===== -->
-      <div id="sF" class="clip scene" data-start="59.4" data-duration="14.0" data-track-index="5">
-        <div class="in opaque" id="sFin">
-          <img class="foto" src="assets/ana-2040-vidro.png" alt="" style="opacity:.18; filter:blur(6px);"/>
-          <div class="chip" style="position:absolute; left:120px; top:200px; background:rgba(250,204,21,.16); color:var(--am);">O QUE LEVA ATÉ LÁ</div>
-          <div class="big" style="left:120px; top:260px; font-size:62px;">Como se chega ao zoológico</div>
-          <div class="node" id="f1" style="left:80px;"><div class="n">PASSO 1</div><div class="t">A IA fica melhor que nós</div><div class="s">em quase tudo</div></div>
-          <svg class="seta" id="a1" style="left:470px" viewBox="0 0 60 34"><path d="M0,17 H44 M34,5 L52,17 L34,29" stroke="#6C67BD" stroke-width="5" fill="none"/></svg>
-          <div class="node" id="f2" style="left:540px;"><div class="n">PASSO 2</div><div class="t">Entregamos as decisões</div><div class="s">por conforto</div></div>
-          <svg class="seta" id="a2" style="left:930px" viewBox="0 0 60 34"><path d="M0,17 H44 M34,5 L52,17 L34,29" stroke="#6C67BD" stroke-width="5" fill="none"/></svg>
-          <div class="node" id="f3" style="left:1000px;"><div class="n">PASSO 3</div><div class="t">Ninguém sabe mais fazer sozinho</div></div>
-          <svg class="seta" id="a3" style="left:1390px" viewBox="0 0 60 34"><path d="M0,17 H44 M34,5 L52,17 L34,29" stroke="#6C67BD" stroke-width="5" fill="none"/></svg>
-          <div class="node" id="f4" style="left:1460px;"><div class="n" style="color:#f0a5f3">RESULTADO</div><div class="t">A jaula fica confortável demais</div><div class="s">para alguém querer sair</div></div>
-        </div>
-      </div>
-
-      <!-- ===== CENA G — volta ao mapa ===== -->
-      <div id="sG" class="clip scene" data-start="73.0" data-duration="13.0" data-track-index="6">
-        <div class="q" id="q1" style="left:1752px; top:122px;">?</div>
-        <div class="q" id="q2" style="left:1752px; top:292px;">?</div>
-        <div class="q" id="q3" style="left:1752px; top:472px;">?</div>
-        <div class="thumb" id="th" style="left:1740px; top:595px;"><img src="assets/ana-2040-zoo.png" alt="Ana no zoológico"/></div>
-        <div class="q" id="q4" style="left:1752px; top:837px;">?</div>
-        <svg id="empurra" width="1920" height="1080" style="position:absolute;inset:0;opacity:0"><path id="pEmp" d="M1200,640 C1250,560 1260,460 1250,380" stroke="#6C67BD" stroke-width="12" fill="none" stroke-linecap="round" marker-end="url(#ah2)"/><defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6C67BD"/></marker></defs></svg>
-        <div class="full" id="fimBg" style="background:rgba(12,12,16,.86); opacity:0;"></div>
-        <div id="fim"><h2>Qual caminho <em>você escolhe?</em></h2><div class="pill">ARCKHÉ AI</div><div style="margin-top:28px; font-size:30px; color:var(--mu);">no vídeo completo: os 5 caminhos e o que fazer</div></div>
-      </div>
-
-      <!-- ===== topo e legenda ===== -->
-      <div id="topo" class="clip full" data-start="0" data-duration="86" data-track-index="7">
-        <div id="marca">ARCKHÉ <span>· QUAL O CAMINHO?</span></div>
-        <div id="fonte">ilustrativo · cenários inspirados em Max Tegmark, <i>Life 3.0</i> (2017)</div>
-      </div>
-      <div id="legenda" class="clip full" data-start="0" data-duration="86" data-track-index="8"></div>
-    </div>
-
-    <script>
-      const tl = gsap.timeline({ paused: true });
+<!doctype html> <html lang="pt-BR" data-resolution="landscape"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=1920,height=1080"> <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script> <style>@font-face{font-family:Sora;src:url("assets/fonts/sora-latin-700-normal.woff2") format("woff2");font-weight:700}@font-face{font-family:Sora;src:url("assets/fonts/sora-latin-400-normal.woff2") format("woff2");font-weight:400}@font-face{font-family:Inter;src:url("assets/fonts/Inter-500.woff2") format("woff2");font-weight:500}@font-face{font-family:Inter;src:url("assets/fonts/Inter-700.woff2") format("woff2");font-weight:700}@font-face{font-family:Montserrat;src:url("assets/fonts/Montserrat-Black.ttf") format("truetype");font-weight:900}:root{--bg:#0a0a14;--am:#6C67BD;--tx:#ECECF1;--mu:#9a97a8;--zoo:#e052e6;--red:#ff4d4d;--vd:#4ade80}*{margin:0;padding:0;box-sizing:border-box}body,html{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}#root{width:100%;height:100%;position:relative;font-family:Inter,sans-serif;color:var(--tx);background:var(--bg)}.full{position:absolute;inset:0}.scene{position:absolute;inset:0}.in{position:absolute;inset:0;opacity:0}.opaque{background:var(--bg)}#cam{position:absolute;inset:0;transform-origin:1150px 640px}#mapa text{font-family:Sora,sans-serif;font-weight:700}.lbl{font-size:30px;letter-spacing:.02em}.axis{font-size:30px;fill:#f4f4f5}#marca{position:absolute;left:40px;top:26px;padding:8px 16px;border-radius:10px;background:rgba(12,12,16,.82);font-family:Sora;font-weight:700;font-size:24px;letter-spacing:.14em;color:var(--am)}#marca span{color:var(--tx)}#fonte{position:absolute;right:40px;top:28px;padding:8px 14px;border-radius:10px;background:rgba(12,12,16,.82);font-size:20px;color:#c9c9d2}.big{position:absolute;font-family:Sora;font-weight:700;letter-spacing:-.01em}.chip{display:inline-block;font-family:Sora;font-weight:700;font-size:22px;letter-spacing:.14em;padding:8px 16px;border-radius:999px}.cap{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-family:Montserrat;font-weight:900;font-size:60px;text-transform:uppercase;opacity:0;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill;letter-spacing:.01em}.cap b{font-weight:900}.card{position:absolute;background:rgba(22,22,30,.92);border:1px solid #2c2c38;border-radius:18px}.row{display:flex;align-items:center;gap:22px;font-size:40px;font-weight:700;margin-top:30px;opacity:0}.num{flex:none;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Sora;font-size:28px;color:#0a0a14;background:var(--am)}.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,16,.55) 0,rgba(12,12,16,0) 28%,rgba(12,12,16,0) 55%,rgba(12,12,16,.92) 100%)}.stamp{position:absolute;left:56px;top:96px;font-family:Sora;font-weight:700;font-size:78px;line-height:1;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6)}.stamp small{display:inline-block;background:rgba(12,12,16,.85);padding:6px 12px;border-radius:8px;font-size:26px;letter-spacing:.16em;color:var(--am);margin-bottom:12px}.tag{position:absolute;font-family:Sora;font-weight:700;font-size:34px;padding:12px 24px;border-radius:12px;background:rgba(12,12,16,.85);border:2px solid #444;opacity:0}.strip{position:absolute;left:56px;right:56px;top:760px;display:flex;gap:18px;justify-content:center}.it{font-family:Sora;font-weight:700;font-size:32px;padding:16px 26px;border-radius:14px;background:rgba(12,12,16,.88);border:2px solid #333;opacity:0;display:flex;gap:12px;align-items:center}.ok{border-color:var(--vd)}.ok i{color:var(--vd);font-style:normal}.no{border-color:#666;color:#bbb}.no i{color:#999;font-style:normal}.bad{border-color:var(--red);background:rgba(80,10,10,.9);font-size:40px}.bad i{color:var(--red);font-style:normal}#meter{position:absolute;right:80px;top:150px;width:640px;padding:30px 36px;opacity:0}.bar{height:34px;border-radius:8px;background:#22222c;margin:10px 0 22px;overflow:hidden}.bar div{height:100%;width:0%;border-radius:8px}.blab{font-family:Sora;font-weight:700;font-size:28px;letter-spacing:.1em;display:flex;justify-content:space-between}.node{position:absolute;top:400px;width:380px;height:270px;padding:30px;border-radius:18px;background:rgba(18,18,26,.94);border:2px solid #2c2c38;opacity:.25}.node .n{font-family:Sora;font-weight:700;font-size:24px;color:var(--mu);letter-spacing:.14em}.node .t{font-family:Sora;font-weight:700;font-size:36px;line-height:1.18;margin-top:16px}.node .s{font-size:24px;color:var(--mu);margin-top:12px}.seta{position:absolute;top:518px;width:60px;height:34px;opacity:.2}.thumb{position:absolute;width:120px;height:120px;border-radius:50%;overflow:hidden;border:4px solid var(--zoo);opacity:0}.thumb img{width:100%;height:100%;object-fit:cover;object-position:30% 30%}.q{position:absolute;width:96px;height:96px;border-radius:50%;border:3px dashed #888;display:flex;align-items:center;justify-content:center;font-family:Sora;font-weight:700;font-size:46px;color:#aaa;background:rgba(12,12,16,.9);opacity:0}#fim{position:absolute;left:0;right:0;top:330px;text-align:center;opacity:0}#fim h2{font-family:Sora;font-weight:700;font-size:92px;color:#fff}#fim h2 em{color:var(--am);font-style:normal}.pill{display:inline-block;margin-top:36px;font-family:Sora;font-weight:700;font-size:40px;padding:16px 44px;border-radius:999px;background:var(--am);color:#0a0a14}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div id="root" data-composition-id="main" data-start="0" data-duration="86" data-width="1920" data-height="1080"> <audio id="vo" src="assets/narracao.wav" data-start="0" data-duration="84.2" data-track-index="9" data-volume="1"></audio> <div id="mapaClip" class="clip full" data-start="0" data-duration="86" data-track-index="0"> <div id="cam"> <svg id="mapa" width="1920" height="1080" viewBox="0 50 1920 1080"> <defs> <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1200"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter> <mask id="mU" maskUnits="userSpaceOnUse"><path id="uMask" d="M760,680 C840,520 900,470 1040,430 S1450,300 1700,170" stroke="#fff" stroke-width="30" fill="none"/></mask> <marker id="ah" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#fff"/></marker> </defs> <g id="grade" stroke="#1d1d26" stroke-width="2"> <path d="M220,160 H1700 M220,240 H1700 M220,320 H1700 M220,400 H1700 M220,480 H1700 M220,560 H1700 M220,640 H1700 M220,720 H1700 M220,800 H1700 M220,880 H1700"/> <path d="M300,160 V900 M400,160 V900 M500,160 V900 M600,160 V900 M700,160 V900 M800,160 V900 M900,160 V900 M1000,160 V900 M1100,160 V900 M1200,160 V900 M1300,160 V900 M1400,160 V900 M1500,160 V900 M1600,160 V900 M1700,160 V900"/> </g> <path d="M220,900 V150" stroke="#fff" stroke-width="4" marker-end="url(#ah)"/> <path d="M220,900 H1720" stroke="#fff" stroke-width="4"/> <text class="axis" transform="translate(170,530) rotate(-90)" text-anchor="middle" font-size="30">LIBERDADE E SOBREVIVÊNCIA</text> <text class="axis" x="300" y="955" text-anchor="middle">PASSADO</text> <text class="axis" x="760" y="955" text-anchor="middle">2026</text> <text class="axis" x="920" y="955" text-anchor="middle">2030</text> <text class="axis" x="1300" y="955" text-anchor="middle">2040</text> <text class="axis" x="1700" y="955" text-anchor="middle">2050</text> <g id="hoje" opacity="0"><path d="M760,680 H1700" stroke="#9a97a8" stroke-width="3" stroke-dasharray="10 10"/><text x="1700" y="712" text-anchor="end" fill="#9a97a8" font-size="26">NÍVEL DE HOJE</text></g> <path id="lHist" d="M220,680 L760,680" stroke="#5ad1f0" stroke-width="7" fill="none" filter="url(#glow)"/> <text id="tHist" x="250" y="728" fill="#5ad1f0" class="lbl" opacity="0">200 MIL ANOS DE HISTÓRIA</text> <g id="gU" class="linha"><path id="lU" d="M760,680 C840,520 900,470 1040,430 S1450,300 1700,170" stroke="#a78bfa" stroke-width="7" stroke-dasharray="4 14" stroke-linecap="round" fill="none" mask="url(#mU)" filter="url(#glow)"/><text class="lbl" x="1700" y="258" text-anchor="end" fill="#a78bfa">UTOPIA VERDADEIRA</text></g> <g id="gP" class="linha"><path id="lP" d="M760,680 C900,520 1020,380 1200,350 S1500,340 1700,340" stroke="#4ade80" stroke-width="7" fill="none" filter="url(#glow)"/><text class="lbl" x="1700" y="322" text-anchor="end" fill="#4ade80">PARAÍSO FEITO PELA IA</text></g> <g id="gG" class="linha"><path id="lG" d="M760,680 C840,560 900,520 1040,520 L1700,520" stroke="#6c67bd" stroke-width="7" fill="none" filter="url(#glow)"/><text class="lbl" x="1700" y="502" text-anchor="end" fill="#6c67bd">GOVERNO MUNDIAL DA IA</text></g> <g id="gZ" class="linha"><path id="lZ" d="M760,680 C830,630 880,615 940,618 S1060,650 1200,655 L1700,655" stroke="#e052e6" stroke-width="7" fill="none" filter="url(#glow)"/><text id="tZ" class="lbl" x="1700" y="637" text-anchor="end" fill="#e052e6">ZOOLÓGICO HUMANO</text></g> <g id="gE" class="linha"><path id="lE" d="M760,680 C840,680 900,720 1000,800 S1200,880 1300,885 L1700,885" stroke="#ff4d4d" stroke-width="7" fill="none" filter="url(#glow)"/><text class="lbl" x="1700" y="867" text-anchor="end" fill="#ff4d4d">EXTINÇÃO TOTAL</text></g> <g id="aqui" opacity="0"> <text x="610" y="500" text-anchor="middle" fill="#fff" font-size="40">ESTAMOS AQUI</text> <path d="M600,520 C590,580 640,640 728,668" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#ah)"/> </g> <circle id="dot" cx="760" cy="680" r="17" fill="#fff" filter="url(#glow)" opacity="0"/> <g id="sobe" opacity="0"><path d="M900,600 L900,540" stroke="#e052e6" stroke-width="5" marker-end="url(#ah)"/><text x="900" y="520" text-anchor="middle" fill="#fff" font-size="30">SOBE: PARECE MELHOR</text></g> <g id="acomoda" opacity="0"><text x="1380" y="585" text-anchor="middle" fill="#fff" font-size="30">…E SE ACOMODA PERTO DE HOJE</text></g> </svg> </div> </div> <div id="sB" class="clip scene" data-start="12.9" data-duration="13.9" data-track-index="1"> <div class="in opaque" id="sBin"> <svg width="900" height="1080" viewBox="0 0 900 1080" style="position:absolute;left:60px;top:0"> <defs><filter id="glow2"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs> <g id="robo" opacity="0"> <rect x="350" y="150" width="160" height="150" rx="60" fill="#d9dbe0"/> <rect x="372" y="195" width="116" height="52" rx="26" fill="#0b0b0f"/> <rect x="408" y="300" width="44" height="30" fill="#b8bac0"/> </g> <g id="fios" stroke="#6c67bd" stroke-width="3" fill="none" opacity="0.9"> <path class="fio" d="M430,330 L180,640"/><path class="fio" d="M430,330 L310,640"/><path class="fio" d="M430,330 L430,640"/><path class="fio" d="M430,330 L550,640"/><path class="fio" d="M430,330 L680,640"/> </g> <g id="gente" fill="#ECECF1"> <g class="p"><circle cx="180" cy="660" r="22"/><rect x="160" y="690" width="40" height="80" rx="18"/></g> <g class="p"><circle cx="310" cy="660" r="22"/><rect x="290" y="690" width="40" height="80" rx="18"/></g> <g class="p"><circle cx="430" cy="660" r="22"/><rect x="410" y="690" width="40" height="80" rx="18"/></g> <g class="p"><circle cx="550" cy="660" r="22"/><rect x="530" y="690" width="40" height="80" rx="18"/></g> <g class="p"><circle cx="680" cy="660" r="22"/><rect x="660" y="690" width="40" height="80" rx="18"/></g> </g> <g id="coracoes" fill="#4ade80" opacity="0"> <path d="M180,618 l-12,-12 a8,8 0 0 1 12,-10 a8,8 0 0 1 12,10 z"/><path d="M310,618 l-12,-12 a8,8 0 0 1 12,-10 a8,8 0 0 1 12,10 z"/><path d="M430,618 l-12,-12 a8,8 0 0 1 12,-10 a8,8 0 0 1 12,10 z"/><path d="M550,618 l-12,-12 a8,8 0 0 1 12,-10 a8,8 0 0 1 12,10 z"/><path d="M680,618 l-12,-12 a8,8 0 0 1 12,-10 a8,8 0 0 1 12,10 z"/> </g> <path d="M80,790 H780" stroke="#3a3a46" stroke-width="4"/> <path id="cupula" d="M90,790 C90,420 770,420 770,790" stroke="#e052e6" stroke-width="8" fill="rgba(224,82,230,.06)" filter="url(#glow2)"/> </svg> <div class="card" style="left:1000px;top:200px;width:840px;height:640px;padding:44px 52px"> <div class="chip" style="background:rgba(224,82,230,.18);color:#f0a5f3">O QUE É</div> <div style="font-family:Sora;font-weight:700;font-size:58px;margin-top:20px">Zoológico humano</div> <div class="row" id="b1"><div class="num">1</div><div>Uma IA que <span style="color:var(--am)">decide tudo</span></div></div> <div class="row" id="b2"><div class="num">2</div><div>Ela <span style="color:var(--am)">não nos destrói</span></div></div> <div class="row" id="b3"><div class="num">3</div><div>Nos mantém <span style="color:var(--vd)">vivos e bem cuidados</span></div></div> <div class="row" id="b4"><div class="num" style="background:var(--zoo)">4</div><div>…como animais <span style="color:var(--zoo)">num zoológico</span></div></div> </div> </div> </div> <div id="sC" class="clip scene" data-start="26.2" data-duration="9.0" data-track-index="2"> <div class="in" id="sCin"> <div class="full" id="cImg" style="overflow:hidden"><img class="foto" id="cFoto" src="assets/ana-2026.png" alt="Ana em 2026"></div> <div class="grad"></div> <div class="stamp"><small>A PERSONAGEM</small>ANA · 2026</div> <div class="tag" id="c1" style="left:120px;top:720px">corrida</div> <div class="tag" id="c2" style="left:340px;top:720px">bagunçada</div> <div class="tag" id="c3" style="left:620px;top:720px">cheia de problemas</div> <div class="tag" id="c4" style="left:120px;top:820px;font-size:52px;border-color:var(--am);color:var(--am)">✓ MAS É ELA QUEM DECIDE</div> </div> </div> <div id="sD" class="clip scene" data-start="34.5" data-duration="12.5" data-track-index="3"> <div class="in" id="sDin" style="opacity:1"> <div class="full" id="dReveal" style="overflow:hidden;clip-path:circle(0% at 44% 38%)"> <img class="foto" id="dFoto" src="assets/ana-2040-zoo.png" alt="Ana em 2040 no zoológico humano"> <div class="grad"></div> </div> <div class="full" id="dVidro" style="overflow:hidden;opacity:0"><img class="foto" id="dFoto2" src="assets/ana-2040-vidro.png" alt="Ana com a mão no vidro da cúpula"><div class="grad"></div></div> <div class="stamp" id="dStamp" style="opacity:0"><small>A MESMA ANA</small>ANA · <span id="ano">2026</span></div> <div class="strip"> <div class="it ok" id="d1"><i>✓</i>COMIDA</div> <div class="it ok" id="d2"><i>✓</i>CASA</div> <div class="it ok" id="d3"><i>✓</i>SAÚDE</div> <div class="it no" id="d4"><i>—</i>TRABALHO</div> <div class="it no" id="d5"><i>—</i>CONTAS</div> <div class="it bad" id="d6"><i>✕</i>ESCOLHA</div> </div> </div> </div> <div id="sE" class="clip scene" data-start="55.0" data-duration="4.6" data-track-index="4"> <div class="card" id="meter"> <div class="blab"><span style="color:var(--vd)">CONFORTO</span><span id="vC" style="color:var(--vd)">ALTO</span></div> <div class="bar"><div id="bC" style="background:var(--vd)"></div></div> <div class="blab"><span style="color:var(--red)">LIBERDADE</span><span style="color:var(--red)">BAIXA</span></div> <div class="bar"><div id="bL" style="background:var(--red)"></div></div> <div id="neq" style="font-family:Sora;font-weight:700;font-size:44px;opacity:0">Conforto <span style="color:var(--am)">≠</span> liberdade</div> </div> </div> <div id="sF" class="clip scene" data-start="59.4" data-duration="14.0" data-track-index="5"> <div class="in opaque" id="sFin"> <img class="foto" src="assets/ana-2040-vidro.png" alt="" style="opacity:.18;filter:blur(6px)"> <div class="chip" style="position:absolute;left:120px;top:200px;background:rgba(250,204,21,.16);color:var(--am)">O QUE LEVA ATÉ LÁ</div> <div class="big" style="left:120px;top:260px;font-size:62px">Como se chega ao zoológico</div> <div class="node" id="f1" style="left:80px"><div class="n">PASSO 1</div><div class="t">A IA fica melhor que nós</div><div class="s">em quase tudo</div></div> <svg class="seta" id="a1" style="left:470px" viewBox="0 0 60 34"><path d="M0,17 H44 M34,5 L52,17 L34,29" stroke="#6C67BD" stroke-width="5" fill="none"/></svg> <div class="node" id="f2" style="left:540px"><div class="n">PASSO 2</div><div class="t">Entregamos as decisões</div><div class="s">por conforto</div></div> <svg class="seta" id="a2" style="left:930px" viewBox="0 0 60 34"><path d="M0,17 H44 M34,5 L52,17 L34,29" stroke="#6C67BD" stroke-width="5" fill="none"/></svg> <div class="node" id="f3" style="left:1000px"><div class="n">PASSO 3</div><div class="t">Ninguém sabe mais fazer sozinho</div></div> <svg class="seta" id="a3" style="left:1390px" viewBox="0 0 60 34"><path d="M0,17 H44 M34,5 L52,17 L34,29" stroke="#6C67BD" stroke-width="5" fill="none"/></svg> <div class="node" id="f4" style="left:1460px"><div class="n" style="color:#f0a5f3">RESULTADO</div><div class="t">A jaula fica confortável demais</div><div class="s">para alguém querer sair</div></div> </div> </div> <div id="sG" class="clip scene" data-start="73.0" data-duration="13.0" data-track-index="6"> <div class="q" id="q1" style="left:1752px;top:122px">?</div> <div class="q" id="q2" style="left:1752px;top:292px">?</div> <div class="q" id="q3" style="left:1752px;top:472px">?</div> <div class="thumb" id="th" style="left:1740px;top:595px"><img src="assets/ana-2040-zoo.png" alt="Ana no zoológico"></div> <div class="q" id="q4" style="left:1752px;top:837px">?</div> <svg id="empurra" width="1920" height="1080" style="position:absolute;inset:0;opacity:0"><path id="pEmp" d="M1200,640 C1250,560 1260,460 1250,380" stroke="#6C67BD" stroke-width="12" fill="none" stroke-linecap="round" marker-end="url(#ah2)"/><defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6C67BD"/></marker></defs></svg> <div class="full" id="fimBg" style="background:rgba(12,12,16,.86);opacity:0"></div> <div id="fim"><h2>Qual caminho <em>você escolhe?</em></h2><div class="pill">Arckhé</div><div style="margin-top:28px;font-size:30px;color:var(--mu)">no vídeo completo: os 5 caminhos e o que fazer</div></div> </div> <div id="topo" class="clip full" data-start="0" data-duration="86" data-track-index="7"> <div id="marca">ARCKHÉ <span>· QUAL O CAMINHO?</span></div> <div id="fonte">ilustrativo · cenários inspirados em Max Tegmark, <i>Life 3.0</i> (2017)</div> </div> <div id="legenda" class="clip full" data-start="0" data-duration="86" data-track-index="8"></div> </div> <script> const tl = gsap.timeline({ paused: true });
       const W = [["Duzentos",0.0],["mil",0.3],["anos",0.74],["de",1.06],["história",1.38],["humana",1.62],["numa",2.12],["linha",2.28],["quase",2.54],["reta.",2.92],
         ["E",3.5],["agora,",3.96],["em",4.5],["2026,",5.04],["ela",6.54],["se",7.1],["abre",7.26],["em",7.5],["cinco",7.6],["caminhos.",7.84],
         ["Vamos",8.72],["entrar",9.32],["em",9.66],["um",9.86],["deles:",9.92],["o",10.46],["zoológico",10.56],["humano.",11.18],
@@ -416,7 +166,45 @@
       tl.fromTo("#fim", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6 }, 83.2);
 
       window.__timelines["main"] = tl;
-      tl.seek(0);
-    </script>
-  </body>
-</html>
+      tl.seek(0); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
