@@ -12,4 +12,4 @@ entram na palavra falada e, no fim, o que você pode fazer. Sai um completo 16:9
 
 Estado: **protótipo** (20/10/2026). Motor e modelo serão extraídos do protótipo aprovado.
 
-Projeto do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-r7exp). Licença MIT.
+Projeto do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-r7exp/). Licença MIT.
